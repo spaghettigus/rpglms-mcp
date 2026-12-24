@@ -11,7 +11,6 @@ from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
 from pathlib import Path
-from typing import cast
 
 import anyio
 import anyio.to_thread
@@ -62,6 +61,7 @@ class Stop(StrEnum):
     CUT_OFF = "cut_off"
     SERVER_DOWN = "server_down"
     MODEL_ERROR = "model_error"
+    NOT_WRITTEN = "not_written"
 
 
 EXIT_CODES = {
@@ -75,6 +75,7 @@ EXIT_CODES = {
     Stop.CUT_OFF: 16,
     Stop.SERVER_DOWN: 17,
     Stop.MODEL_ERROR: 18,
+    Stop.NOT_WRITTEN: 19,
 }
 
 
@@ -226,11 +227,11 @@ async def _loop(
         say(f"Claude, call {len(steps)} of at most {settings.max_steps}")
         try:
             reply = await anyio.to_thread.run_sync(ask, sent, abandon_on_cancel=True)
-            usage = cast(JsonObject, reply["usage"])
+            usage, said = reply["usage"], reply["content"]
+            # Both are looked at before anything is charged, so a reply is never counted twice.
+            if not isinstance(usage, dict) or not isinstance(said, list):
+                raise ValueError("it has no usage or no content")
             step |= {"usage": usage, "cost": round(budget.charge(usage), 6)}
-            said = reply["content"]
-            if not isinstance(said, list):
-                raise ValueError("the reply's content isn't a list")
         except ClaudeFailed as error:
             step["cost"] = round(budget.charge_the_most(sent), 6)
             return Stop.MODEL_ERROR, f"{error} {_DIED}", None
@@ -352,8 +353,15 @@ def _write(text: str, out: Path, kept: Path) -> tuple[Stop, str, Path | None]:
             file.write(text)
     except FileExistsError:
         return (
-            Stop.APPROVED,
+            Stop.NOT_WRITTEN,
             f"You said yes, but {out} appeared while this ran, so it was left alone. "
+            f"The draft you approved is in {kept}.",
+            None,
+        )
+    except OSError as error:
+        return (
+            Stop.NOT_WRITTEN,
+            f"You said yes, but {out} couldn't be written ({type(error).__name__}). "
             f"The draft you approved is in {kept}.",
             None,
         )

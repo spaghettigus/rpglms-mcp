@@ -77,8 +77,8 @@ BREAKS = [
     (
         "A check takes any course id",
         TOOLS,
-        "if course_id is not None and course_id not in draft.courses:",
-        "if False:",
+        "isinstance(course_id, str) and course_id in draft.courses",
+        "isinstance(course_id, str)",
     ),
     (
         "A later check can leave the course out",
@@ -142,6 +142,30 @@ BREAKS = [
         MAIN,
         "        if standin\n",
         "        if False\n",
+    ),
+    (
+        "The screen prints codes that can clear it",
+        MAIN,
+        '        hides = unicodedata.category(char) == "Cc" or ord(char) in _TURNS_TEXT_AROUND\n',
+        "        hides = False\n",
+    ),
+    (
+        "A yes that wrote nothing counts as approved",
+        LOOP,
+        "    except FileExistsError:\n        return (\n            Stop.NOT_WRITTEN,",
+        "    except FileExistsError:\n        return (\n            Stop.APPROVED,",
+    ),
+    (
+        "A reply is charged before anybody looks at it",
+        LOOP,
+        "            if not isinstance(usage, dict) or not isinstance(said, list):\n",
+        "            budget.charge(usage)\n            if not isinstance(said, list):\n",
+    ),
+    (
+        "A cap of any size, or none, is taken",
+        COST,
+        "if not (math.isfinite(cap) and cap >= 0):",
+        "if False:",
     ),
     (
         "A model with no price runs",

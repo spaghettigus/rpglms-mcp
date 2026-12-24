@@ -10,8 +10,10 @@ docs/agent.md has every setting and every way it can stop.
 import argparse
 import asyncio
 import logging
+import math
 import os
 import sys
+import unicodedata
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from datetime import date, datetime
@@ -51,7 +53,7 @@ def arguments() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--max-cost",
-        type=float,
+        type=_dollars,
         default=defaults.max_cost,
         metavar="DOLLARS",
         help=f"what the whole run may spend ({defaults.max_cost:.2f})",
@@ -76,9 +78,32 @@ def arguments() -> argparse.ArgumentParser:
     return parser
 
 
+def _dollars(typed: str) -> float:
+    amount = float(typed)
+    if not (math.isfinite(amount) and amount >= 0):
+        raise argparse.ArgumentTypeError(f"{typed} isn't an amount of dollars")
+    return amount
+
+
+# Left to right and right to left marks, which can make text read in another order than it's in.
+_TURNS_TEXT_AROUND = {*range(0x202A, 0x202F), *range(0x2066, 0x206A), 0x200E, 0x200F}
+
+
+def plain(text: str) -> str:
+    """Text that can only be read. A draft, a course's name or the model's own words could carry
+    codes that clear the screen or move the cursor, and then what's on the screen wouldn't be
+    what a yes writes. So each one is shown as the characters that spell it."""
+
+    def shown(char: str) -> str:
+        hides = unicodedata.category(char) == "Cc" or ord(char) in _TURNS_TEXT_AROUND
+        return char.encode("unicode_escape").decode() if hides and char not in "\n\t" else char
+
+    return "".join(map(shown, text))
+
+
 def screen(review: Review, *, standin: bool = True) -> str:
     """Everything the person is shown before they answer."""
-    for_course = f' for your course "{review.course}"' if review.course else ""
+    for_course = f' for your course "{plain(review.course)}"' if review.course else ""
     passed = (
         f"This exact text passed the stand-in's check{for_course}. The stand-in knows a handful "
         "of RPGLMS's rules, so RPGLMS itself may still refuse it."
@@ -88,17 +113,17 @@ def screen(review: Review, *, standin: bool = True) -> str:
     lines = [
         "",
         f"──── The draft ({len(review.draft.splitlines())} lines) " + "─" * 40,
-        review.draft.rstrip("\n"),
+        plain(review.draft).rstrip("\n"),
         "─" * 70,
         "",
         f"{passed} The check reads the format. It can't tell whether the content is right, so "
         "read it before you say yes.",
     ]
     if review.said:
-        lines += ["", f"The agent says: {review.said}"]
+        lines += ["", f"The agent says: {plain(review.said)}"]
     if review.warnings:
         lines += ["", f"Warnings from the check ({len(review.warnings)}). None stops the import:"]
-        lines += [f"  - {warning}" for warning in review.warnings]
+        lines += [f"  - {plain(warning)}" for warning in review.warnings]
     lines += ["", *_math(review.answers)]
     lines += ["", f"This run has cost ${review.spent:.2f} so far.", f"A yes writes {review.out}."]
     return "\n".join(lines)
@@ -236,6 +261,9 @@ async def start(
     if out.exists():
         print(f"{out} is already there, and a yes never writes over a file. Move it, or use --out.")
         return USAGE_ERROR
+    if args.out and not out.parent.is_dir():
+        print(f"There's no folder {out.parent} for a yes to write {out.name} into. Make it first.")
+        return USAGE_ERROR
     try:
         Budget(settings.model, settings.max_cost)
         ask = ask or ask_claude(settings.model)
@@ -262,6 +290,7 @@ async def start(
             out=out,
             runs=runs,
             settings=settings,
+            say=lambda line: print(plain(line)),
         )
     if tape:
         tape.save(
@@ -280,7 +309,7 @@ async def start(
                 "spent": round(ended.spent, 4),
             },
         )
-    print(f"\nStopped: {ended.stop.value}. {ended.why}")
+    print(f"\nStopped: {ended.stop.value}. {plain(ended.why)}")
     calls = "1 call" if ended.calls == 1 else f"{ended.calls} calls"
     if args.play is None:
         print(f"{calls} to Claude, ${ended.spent:.2f}. The run is kept in {ended.folder}.")

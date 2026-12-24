@@ -5,6 +5,7 @@ early with money left, and it can't go over.
 """
 
 import json
+import math
 from dataclasses import dataclass
 
 from ed_eval.harness import Json, JsonObject
@@ -70,6 +71,8 @@ class Budget:
     def __init__(self, model: str, cap: float) -> None:
         if model not in PRICES:
             raise UnknownModel(model)
+        if not (math.isfinite(cap) and cap >= 0):
+            raise ValueError(f"The cap has to be an amount of dollars, and {cap} isn't one.")
         self.price = PRICES[model]
         self.cap = cap
         self.spent = 0.0

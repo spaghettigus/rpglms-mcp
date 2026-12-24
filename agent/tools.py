@@ -335,7 +335,9 @@ class Tools:
         draft = self._draft
         if draft.text is None:
             return _mistake("There's no draft to check. Write one with write_draft.")
-        if course_id is not None and course_id not in draft.courses:
+        if course_id is not None and not (
+            isinstance(course_id, str) and course_id in draft.courses
+        ):
             return _mistake("That isn't a course id that list_courses gave in this run.")
         if draft.course is not None and course_id not in (None, draft.course):
             return _mistake(

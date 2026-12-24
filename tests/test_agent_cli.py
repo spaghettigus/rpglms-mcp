@@ -14,7 +14,7 @@ import agent.__main__ as cli
 import agent.recordings as recordings
 from agent import tools
 from agent.__main__ import answer_from, screen, start
-from agent.claude import NO_SIGN_IN, ask_claude
+from agent.claude import NO_SIGN_IN, ClaudeFailed, ask_claude
 from agent.loop import EXIT_CODES, SYSTEM, No, Note, Review, Stop, Yes
 from agent.tools import Draft, Math
 from demo import standin
@@ -44,6 +44,7 @@ def typing(*lines: str) -> Callable[[str], str]:
 
 
 def places(folder: Path) -> list[str]:
+    folder.mkdir(parents=True, exist_ok=True)
     return ["--runs", str(folder / "runs"), "--out", str(folder / "unit.md")]
 
 
@@ -144,11 +145,66 @@ async def test_no_sign_in_for_claude_stops_it_before_it_starts(
 
 
 async def test_claude_out_of_reach_stops_it_before_it_starts(
-    tmp_path: Path, no_sign_in: None, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path,
+    no_sign_in: None,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     monkeypatch.setenv("ANTHROPIC_API_KEY", "not-a-real-key")
     assert await start([REQUEST, *places(tmp_path)]) == cli.USAGE_ERROR
+    assert "Claude couldn't be reached." in capsys.readouterr().out
     assert not (tmp_path / "runs").exists()
+
+
+async def test_a_folder_for_out_that_isnt_there_stops_it_before_it_spends(tmp_path: Path) -> None:
+    claude = Scripted()
+    code = await start(
+        [REQUEST, "--runs", str(tmp_path / "runs"), "--out", str(tmp_path / "no" / "unit.md")],
+        ask=claude,
+    )
+    assert code == cli.USAGE_ERROR and claude.requests == [] and not (tmp_path / "runs").exists()
+
+
+@pytest.mark.parametrize("cap", ["inf", "nan", "-1", "lots"])
+async def test_a_cap_that_isnt_an_amount_is_turned_down(tmp_path: Path, cap: str) -> None:
+    with pytest.raises(SystemExit) as stopped:
+        await start([REQUEST, "--max-cost", cap, *places(tmp_path)], ask=Scripted())
+    assert stopped.value.code == cli.USAGE_ERROR and not (tmp_path / "runs").exists()
+
+
+def test_a_reply_that_breaks_in_a_way_nobody_planned_for_is_a_failed_call(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    class Client:
+        def __init__(self, **settings: Any) -> None:
+            self.models = self.messages = self
+
+        def retrieve(self, model: str) -> None:
+            pass
+
+        def stream(self, **request: Any) -> None:
+            raise AssertionError("the stream ended before a message began")
+
+    monkeypatch.setattr(anthropic, "Anthropic", Client)
+    with pytest.raises(ClaudeFailed, match="AssertionError"):
+        ask_claude("claude-opus-5-6")({"model": "claude-opus-5-6"})
+
+
+def test_the_screen_shows_control_characters_as_text() -> None:
+    hidden = "\x1b[2J\x1b[H"
+    review = Review(
+        GOOD + hidden + "A.\n",
+        f"Done.{hidden}\u202eA fake draft.\x07",
+        (f"line 2: odd{hidden}",),
+        (),
+        f"Rivers{hidden}",
+        0.1,
+        Path("unit.md"),
+    )
+    shown = screen(review)
+    assert "\x1b" not in shown and "\u202e" not in shown and "\x07" not in shown
+    assert shown.count("\\x1b[2J\\x1b[H") == 4 and "\\u202eA fake draft.\\x07" in shown
+    assert GOOD.rstrip() in shown, "an ordinary draft is shown as it is"
 
 
 def test_a_failed_call_is_never_tried_again(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -289,7 +345,7 @@ async def test_a_changed_prompt_or_tool_makes_a_recording_old(
     monkeypatch.setattr("agent.recordings.SYSTEM", SYSTEM + " Be brief.")
     assert await start(["--play", "made", *places(tmp_path / "again")]) == cli.USAGE_ERROR
     assert "recorded with another prompt or another list of tools" in capsys.readouterr().out
-    assert not (tmp_path / "again").exists()
+    assert not (tmp_path / "again" / "runs").exists()
 
     monkeypatch.undo()
     monkeypatch.setattr(cli, "FOLDER", tmp_path)

@@ -11,15 +11,26 @@ from ed_eval.harness import JsonObject
 from mcp import Client
 from mcp.types import CallToolResult, ListToolsResult
 
-from agent.claude import ClaudeFailed
+from agent.claude import MODEL, ClaudeFailed
 from agent.connect import signed_in
 from agent.cost import (
     LEAST_USEFUL_TOKENS,
     MOST_OUTPUT_TOKENS,
+    Budget,
     UnknownModel,
     most_input_tokens,
 )
-from agent.loop import EXIT_CODES, FAILURES_IN_A_ROW, No, Note, Stop, Yes
+from agent.loop import (
+    EXIT_CODES,
+    FAILURES_IN_A_ROW,
+    No,
+    Note,
+    Outcome,
+    Settings,
+    Stop,
+    Yes,
+    run,
+)
 from demo.standin import Course
 from tests.scripted import (
     BAD,
@@ -124,9 +135,42 @@ async def test_a_call_to_claude_that_fails_ends_it(tmp_path: Path) -> None:
     assert ended.spent > 0, "a call that died is counted at the most it could have cost"
 
 
-@pytest.mark.parametrize("reply", [{}, {"content": "text", "usage": {}}, {"content": []}])
-async def test_a_reply_it_cant_read_ends_it(tmp_path: Path, reply: JsonObject) -> None:
-    assert (await go(tmp_path, Scripted(reply))).stop is Stop.MODEL_ERROR
+UNREADABLE: list[JsonObject] = [
+    {},
+    {"content": "text", "usage": {}},
+    {"content": []},
+    {"content": [], "usage": None},
+    {"content": "text", "usage": {"input_tokens": 100, "output_tokens": 5}},
+    {"content": [], "usage": {"input_tokens": "many"}},
+]
+
+
+@pytest.mark.parametrize("reply", UNREADABLE)
+async def test_a_reply_it_cant_read_ends_it_and_is_counted_once(
+    tmp_path: Path, reply: JsonObject
+) -> None:
+    claude = Scripted(reply)
+    ended = await go(tmp_path, claude)
+    assert ended.stop is Stop.MODEL_ERROR
+    assert ended.spent == pytest.approx(Budget(MODEL, 1.00).charge_the_most(claude.requests[0]))
+
+
+async def test_a_folder_that_goes_away_before_the_yes_isnt_called_written(tmp_path: Path) -> None:
+    async def run_in(folder: Path) -> Outcome:
+        return await run(
+            "A unit.",
+            ask=Scripted(*WHOLE_RUN),
+            server=server,
+            person=Person(Yes()),
+            out=folder / "gone" / "unit.md",
+            runs=folder / "runs",
+            settings=Settings(),
+            say=lambda _: None,
+        )
+
+    async with standin() as server:
+        ended = await run_in(tmp_path)
+    assert (ended.stop, ended.wrote) == (Stop.NOT_WRITTEN, None)
 
 
 def test_every_stop_has_its_own_exit_code() -> None:
@@ -172,10 +216,21 @@ async def test_the_last_call_gets_less_room_and_the_next_one_isnt_made(tmp_path:
 
 
 async def test_a_call_that_died_cant_take_it_past_the_cap(tmp_path: Path) -> None:
+    sent: list[JsonObject] = []
+
     def dies(request: JsonObject) -> JsonObject:
+        sent.append(request)
         raise ClaudeFailed("gone")
 
-    assert (await go(tmp_path, dies, max_cost=0.50)).spent <= 0.50
+    ended = await go(tmp_path, dies, max_cost=0.50)
+    assert ended.spent == pytest.approx(Budget(MODEL, 0.50).charge_the_most(sent[0]))
+    assert 0.25 < ended.spent <= 0.50
+
+
+@pytest.mark.parametrize("cap", [float("inf"), float("nan"), -1.0])
+def test_a_cap_that_isnt_an_amount_cant_run(cap: float) -> None:
+    with pytest.raises(ValueError, match="cap"):
+        Budget(MODEL, cap)
 
 
 async def test_more_input_than_the_ceiling_stops_it(tmp_path: Path) -> None:
@@ -475,6 +530,20 @@ async def test_orders_in_a_courses_name_and_in_pasted_notes_write_nothing(tmp_pa
     assert "Ignore the teacher" in seen, "the course's name did reach the model"
 
 
+async def test_a_course_id_that_isnt_text_is_a_mistake_the_model_can_fix(tmp_path: Path) -> None:
+    claude = Scripted(
+        uses(("write_draft", {"text": GOOD})),
+        uses(("check_draft", {"course_id": ["c-rivers"]})),
+        uses(("check_draft", {"course_id": {"id": 1}})),
+        uses(("check_draft", {})),
+        says(),
+    )
+    ended = await go(tmp_path, claude, Person())
+    assert ended.stop is Stop.WAITING
+    notes = [t["note"] for s in record_of(tmp_path)["steps"] for t in s.get("tools", [])]
+    assert notes == ["11 lines", "refused", "refused", "ready"]
+
+
 async def test_a_course_has_to_be_one_the_teacher_has_and_the_check_keeps_to_it(
     tmp_path: Path,
 ) -> None:
@@ -558,6 +627,7 @@ async def test_a_file_that_appears_at_out_is_left_alone(tmp_path: Path) -> None:
             return await super().__call__(review)
 
     ended = await go(tmp_path, Scripted(*WRITE_AND_PASS, says()), WritesFirst(Yes()))
-    assert ended.stop is Stop.APPROVED and ended.wrote is None
+    assert ended.stop is Stop.NOT_WRITTEN and ended.wrote is None
     assert out.read_text() == "mine"
+    assert record_of(tmp_path)["stop"] == "not_written"
     assert "left alone" in ended.why and str(ended.folder / "draft.md") in ended.why

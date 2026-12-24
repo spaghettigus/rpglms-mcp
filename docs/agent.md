@@ -109,11 +109,14 @@ The last lines say which one it was and why. The exit code says it to a script.
 | `cut_off` | 16 | A reply hit its output limit before it finished |
 | `server_down` | 17 | Three tool calls in a row got no answer from the server |
 | `model_error` | 18 | A call to Claude failed, or it stopped for a reason the agent doesn't know |
+| `not_written` | 19 | You said yes, and the file couldn't be written, because one appeared there or its folder went away. The draft is in the run's folder |
 
-Exit code 2 means it never started: a file was already at `--out`, the model has no price, or there was no sign-in for
-Claude that can use the model. The agent finds that out with a free call, before the run starts. Ctrl-C ends a run
-with exit code 130. Every run that did start keeps its draft and a `run.json` in its own folder under `runs`, however
-it stopped.
+Exit code 2 means it never started. A file was already at `--out` or its folder wasn't there, a setting made no
+sense, the model has no price, or there was no sign-in for Claude that can use the model. The agent finds that last
+one out with a free call, before the run starts. Ctrl-C ends a run with exit code 130.
+
+Every run that did start keeps a `run.json` in its own folder under `runs`, however it stopped. If the model got as
+far as writing a draft, `draft.md` is beside it.
 
 ## What the model can do
 
@@ -147,6 +150,9 @@ The model picks what to do next. These are held by code, and each has a test tha
   counted at the most it could have cost.
 - **Tools run only when Claude stopped to use one.** A reply that was cut off or refused runs nothing.
 - **Who says yes.** Only a person at the keyboard, and only about text that passed.
+- **What the screen shows.** A draft, a course's name or the model's own words could carry codes that clear a terminal
+  or move its cursor. The agent prints each one as plain characters, so the draft on the screen is the draft a yes
+  writes.
 
 The loop is plain Python that calls Claude's API itself. It uses no agent framework and no ready-made loop. It's
 written out because the loop is the part worth reading. `just break-agent` takes each rule out in turn and shows the test that
@@ -203,17 +209,17 @@ to the next. No teacher took part, and nobody scored whether the lessons are any
 once on another request, to learn what a run costs. That draft imported too, and it isn't counted.
 
 `just agent-results` prints the table from [the counts](../agent/results.json). Only the counts are in this repo. The
-drafts and each run's record stay on my computer, because they hold RPGLMS's real format. After the runs I changed
-two things that the model never sees: the agent now checks the sign-in before it starts, and it no longer tries a
-failed call again.
+drafts and each run's record stay on my computer, because they hold RPGLMS's real format. After the runs I fixed
+things around the loop that the model never sees. The agent now checks the sign-in before it starts, and it never
+tries a failed call again. The prompt and the tools are as they were for the runs.
 
 ## What goes where
 
 - **To Anthropic:** your request, your notes, the format, the names of your courses, the draft, and what the checks
   said.
 - **To the MCP server and the stand-in, on your computer:** the draft, each time it's checked.
-- **On your disk:** `runs/<time>/draft.md` and `runs/<time>/run.json` for every run, and `--out` after a yes. `run.json`
-  has your request in it. `runs` is ignored by git.
+- **On your disk:** `runs/<time>/run.json` for every run, `runs/<time>/draft.md` once there's a draft, and `--out`
+  after a yes. `run.json` has your request in it. `runs` is ignored by git.
 
 A course's name and your notes can say anything, including orders for the model. The model may follow one, and then
 the draft comes out wrong. It can't do more than that, because nothing it has can write a file, and you read the draft

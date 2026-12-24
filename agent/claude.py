@@ -100,6 +100,10 @@ def ask_claude(model: str) -> Ask:
             raise ClaudeFailed(str(error)) from None
         except httpx2.HTTPError as error:  # A reply that broke off partway.
             raise ClaudeFailed(f"Claude's reply broke off ({type(error).__name__}).") from None
+        except Exception as error:
+            # Whatever else goes wrong in here, the call may have been billed. So it's a failed
+            # call, which the loop counts at the most it could have cost.
+            raise ClaudeFailed(f"The call to Claude failed ({type(error).__name__}).") from None
         return cast(JsonObject, reply.to_dict(mode="json"))
 
     return ask
