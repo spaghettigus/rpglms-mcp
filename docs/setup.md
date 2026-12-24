@@ -146,8 +146,9 @@ The rules live behind the first three of these routes. The other two are for sig
 | `GET /oauth/jwks` | The public keys that sign the tokens |
 | `POST /oauth/token` | A one-minute token for the courses, traded for the person's own |
 
-This server calls all five at `RPGLMS_URL`, even when `ISSUER` is somewhere else. Your platform also needs its own OAuth sign-in, because the assistant goes there
-itself. It finds the way from `/.well-known/oauth-authorization-server` at `ISSUER`.
+This server calls all five at `RPGLMS_URL`, even when `ISSUER` is somewhere else. Your platform also needs its own OAuth
+sign-in, because the assistant goes there itself. It finds the way from `/.well-known/oauth-authorization-server` at
+`ISSUER`.
 
 - **A small version of everything:** [`demo/standin.py`](../demo/standin.py) has the import routes, and
   [`demo/signin.py`](../demo/signin.py) has the sign-in. Start from those.

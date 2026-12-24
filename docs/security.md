@@ -32,8 +32,9 @@ SIGNIN_APPROVE=./approve SIGNIN_APPROVE_OTHER=./approve-as-somebody-else \
 just attack
 ```
 
-It takes a few minutes. [`spec/signin/target.py`](../spec/signin/target.py) says what each program gets and prints. Some attacks need a key, a click
-or a clock that only the stand-in gives them, and those skip. Only aim them at a server that's yours.
+It takes a few minutes. [`spec/signin/target.py`](../spec/signin/target.py) says what each program gets and prints. Some
+attacks need a key, a click or a clock that only the stand-in gives them, and those skip. Only aim them at a server
+that's yours.
 
 ## Report a problem
 
