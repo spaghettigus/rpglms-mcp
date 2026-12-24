@@ -40,6 +40,9 @@ Run `just demo-serve`, and keep that terminal open for as long as you use it. It
 assistants are on [the list](../spec/signin/clients.json) of who may sign in: Claude, Claude Code, ChatGPT and Visual
 Studio Code. Claude's web app and ChatGPT call a server from their own computers, so they can't reach one on yours.
 
+Claude Code is the only one I've connected so far. It signed in, found the course, and checked its draft before handing it
+over.
+
 In a second terminal, for Claude Code:
 
 ```sh
