@@ -1,0 +1,29 @@
+{
+  "method": "POST",
+  "path": "/v1/import/check",
+  "request": {
+    "kind": "unit_guide",
+    "text": ""
+  },
+  "status": 200,
+  "response": {
+    "ready": false,
+    "problem_count": 1,
+    "problems": [
+      {
+        "line": 1,
+        "severity": "error",
+        "message": "Unit Guide is empty.",
+        "fix": "Paste a Teacher Key Unit Guide starting with ## Path 1: ..."
+      }
+    ],
+    "counts": {
+      "units": 1,
+      "paths": 0,
+      "lessons": 0,
+      "terms": 0,
+      "questions": 0
+    },
+    "questions": []
+  }
+}

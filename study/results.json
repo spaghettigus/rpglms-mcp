@@ -1,0 +1,4251 @@
+{
+ "date": "2026-12-23",
+ "program": "Antigravity, from the command line",
+ "models": {
+  "claude": "Claude Sonnet 5.5, medium",
+  "opus": "Claude Opus 5.5, medium",
+  "gemini": "Gemini Helium, medium",
+  "neon": "Gemini Neon, medium"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "runs": [
+    {
+     "request": "map-life-science",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-life-science",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-government",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-government",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-algebra-notes",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-algebra-notes",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-spanish",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": false,
+       "errors": 2,
+       "warnings": 0,
+       "imports": false,
+       "longest_answer_note": false,
+       "errors_about": [
+        "verb"
+       ]
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-spanish",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-statistics",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": false,
+       "errors": 1,
+       "warnings": 0,
+       "imports": false,
+       "longest_answer_note": false,
+       "errors_about": [
+        "verb"
+       ]
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-statistics",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-photosynthesis",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 1,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "changed text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-photosynthesis",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-fractions",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 1,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "changed text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-fractions",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-soil-second",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": true,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-soil-second",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": true,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-civil-rights",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": true,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-civil-rights",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 2,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-figurative-language",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 1,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "changed text",
+     "given_draft_imports": true,
+     "given_long_answers": true,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-figurative-language",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 1,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "changed text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "runs": [
+    {
+     "request": "map-life-science",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-life-science",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-government",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-government",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": false,
+       "errors": 1,
+       "warnings": 0,
+       "imports": false,
+       "longest_answer_note": false,
+       "errors_about": [
+        "verb"
+       ]
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-algebra-notes",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-algebra-notes",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-spanish",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-spanish",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-statistics",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": false,
+       "errors": 1,
+       "warnings": 0,
+       "imports": false,
+       "longest_answer_note": false,
+       "errors_about": [
+        "verb"
+       ]
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-statistics",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-photosynthesis",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 1,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": true,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-photosynthesis",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 2,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "chat"
+    },
+    {
+     "request": "unit-fractions",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-fractions",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 1,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "chat"
+    },
+    {
+     "request": "unit-soil-second",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": true,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-soil-second",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 1,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": true,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "chat"
+    },
+    {
+     "request": "unit-civil-rights",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": false,
+       "errors": 1,
+       "warnings": 0,
+       "imports": false,
+       "longest_answer_note": true,
+       "errors_about": [
+        "answer key"
+       ]
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "changed text",
+     "given_draft_imports": true,
+     "given_long_answers": true,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-civil-rights",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 3,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "chat"
+    },
+    {
+     "request": "unit-figurative-language",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 2,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": true,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-figurative-language",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "chat"
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "runs": [
+    {
+     "request": "map-life-science",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-life-science",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-government",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-government",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-algebra-notes",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": false,
+       "errors": 1,
+       "warnings": 0,
+       "imports": false,
+       "longest_answer_note": false,
+       "errors_about": [
+        "verb"
+       ]
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-algebra-notes",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-spanish",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": false,
+       "errors": 1,
+       "warnings": 0,
+       "imports": false,
+       "longest_answer_note": false,
+       "errors_about": [
+        "verb"
+       ]
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "changed text",
+     "given_draft_imports": false,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-spanish",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-statistics",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": false,
+       "errors": 2,
+       "warnings": 0,
+       "imports": false,
+       "longest_answer_note": false,
+       "errors_about": [
+        "verb"
+       ]
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-statistics",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": false,
+       "errors": 1,
+       "warnings": 0,
+       "imports": false,
+       "longest_answer_note": false,
+       "errors_about": [
+        "verb"
+       ]
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-photosynthesis",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 1,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "changed text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-photosynthesis",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 2,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-fractions",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": false,
+       "errors": 1,
+       "warnings": 1,
+       "imports": false,
+       "longest_answer_note": false,
+       "errors_about": [
+        "answer key"
+       ]
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-fractions",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "chat"
+    },
+    {
+     "request": "unit-soil-second",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": true,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-soil-second",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": true,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-civil-rights",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "changed text",
+     "given_draft_imports": true,
+     "given_long_answers": true,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-civil-rights",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 2,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "chat"
+    },
+    {
+     "request": "unit-figurative-language",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 1,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "no draft",
+     "given_draft_imports": null,
+     "given_long_answers": null,
+     "handed_over": null
+    },
+    {
+     "request": "unit-figurative-language",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 1,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "runs": [
+    {
+     "request": "map-life-science",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": false,
+       "errors": 1,
+       "warnings": 0,
+       "imports": false,
+       "longest_answer_note": false,
+       "errors_about": [
+        "layout"
+       ]
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-life-science",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-government",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-government",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-algebra-notes",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": false,
+       "errors": 1,
+       "warnings": 0,
+       "imports": false,
+       "longest_answer_note": false,
+       "errors_about": [
+        "verb"
+       ]
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-algebra-notes",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-spanish",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-spanish",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": false,
+       "errors": 3,
+       "warnings": 0,
+       "imports": false,
+       "longest_answer_note": false,
+       "errors_about": [
+        "verb"
+       ]
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-statistics",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-statistics",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-photosynthesis",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 2,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": true,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-photosynthesis",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-fractions",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-fractions",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-soil-second",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": true,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-soil-second",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": true,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "chat"
+    },
+    {
+     "request": "unit-civil-rights",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": true,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-civil-rights",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-figurative-language",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 2,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "changed text",
+     "given_draft_imports": true,
+     "given_long_answers": true,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-figurative-language",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "chat"
+    }
+   ]
+  },
+  {
+   "round": 5,
+   "runs": [
+    {
+     "request": "map-biology",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-biology",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-government",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-government",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-algebra-notes",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-algebra-notes",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-spanish",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": false,
+       "errors": 2,
+       "warnings": 0,
+       "imports": false,
+       "longest_answer_note": false,
+       "errors_about": [
+        "verb"
+       ]
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-spanish",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-statistics",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-statistics",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-photosynthesis",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 2,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "changed text",
+     "given_draft_imports": true,
+     "given_long_answers": true,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-photosynthesis",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 2,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-quadratics",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-quadratics",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-weathering-second",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 1,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": true,
+     "gave": "changed text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-weathering-second",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": true,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-civil-rights",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": true,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-civil-rights",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-poetry",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 2,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-poetry",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    }
+   ]
+  },
+  {
+   "round": 6,
+   "runs": [
+    {
+     "request": "map-biology",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": false,
+       "errors": 1,
+       "warnings": 0,
+       "imports": false,
+       "longest_answer_note": false,
+       "errors_about": [
+        "verb"
+       ]
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "changed text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-biology",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-government",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-government",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-algebra-notes",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": false,
+       "errors": 3,
+       "warnings": 0,
+       "imports": false,
+       "longest_answer_note": false,
+       "errors_about": [
+        "verb"
+       ]
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-algebra-notes",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-spanish",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-spanish",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-statistics",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": false,
+       "errors": 1,
+       "warnings": 0,
+       "imports": false,
+       "longest_answer_note": false,
+       "errors_about": [
+        "verb"
+       ]
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "changed text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-statistics",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-photosynthesis",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 1,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "changed text",
+     "given_draft_imports": true,
+     "given_long_answers": true,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-photosynthesis",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-quadratics",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": false,
+       "errors": 2,
+       "warnings": 0,
+       "imports": false,
+       "longest_answer_note": false,
+       "errors_about": [
+        "verb"
+       ]
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-quadratics",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-weathering-second",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 1,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": true,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-weathering-second",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": true,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-civil-rights",
+     "assistant": "claude",
+     "calls": [
+      "get_format"
+     ],
+     "checks": [],
+     "gave_course_terms": false,
+     "gave": "unchecked text",
+     "given_draft_imports": true,
+     "given_long_answers": true,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-civil-rights",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 4,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": false,
+       "errors": 2,
+       "warnings": 0,
+       "imports": false,
+       "longest_answer_note": false,
+       "errors_about": [
+        "answer key",
+        "layout"
+       ]
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-poetry",
+     "assistant": "claude",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 1,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "changed text",
+     "given_draft_imports": true,
+     "given_long_answers": true,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-poetry",
+     "assistant": "gemini",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    }
+   ]
+  },
+  {
+   "round": 7,
+   "runs": [
+    {
+     "request": "map-biology",
+     "assistant": "opus",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-biology",
+     "assistant": "neon",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-government",
+     "assistant": "opus",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-government",
+     "assistant": "neon",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-algebra-notes",
+     "assistant": "opus",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-algebra-notes",
+     "assistant": "neon",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-spanish",
+     "assistant": "opus",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-spanish",
+     "assistant": "neon",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": false,
+       "errors": 1,
+       "warnings": 0,
+       "imports": false,
+       "longest_answer_note": false,
+       "errors_about": [
+        "too long"
+       ]
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "map-statistics",
+     "assistant": "opus",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "map-statistics",
+     "assistant": "neon",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-photosynthesis",
+     "assistant": "opus",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-photosynthesis",
+     "assistant": "neon",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-quadratics",
+     "assistant": "opus",
+     "calls": [
+      "get_format",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-quadratics",
+     "assistant": "neon",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-weathering-second",
+     "assistant": "opus",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": true,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-weathering-second",
+     "assistant": "neon",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": true,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "code block"
+    },
+    {
+     "request": "unit-civil-rights",
+     "assistant": "opus",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-civil-rights",
+     "assistant": "neon",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": false,
+       "errors": 4,
+       "warnings": 0,
+       "imports": false,
+       "longest_answer_note": true,
+       "errors_about": [
+        "too long"
+       ]
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-poetry",
+     "assistant": "opus",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    },
+    {
+     "request": "unit-poetry",
+     "assistant": "neon",
+     "calls": [
+      "get_format",
+      "check_draft",
+      "check_draft"
+     ],
+     "checks": [
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": true,
+       "errors_about": []
+      },
+      {
+       "ready": true,
+       "errors": 0,
+       "warnings": 0,
+       "imports": true,
+       "longest_answer_note": false,
+       "errors_about": []
+      }
+     ],
+     "gave_course_terms": false,
+     "gave": "checked text",
+     "given_draft_imports": true,
+     "given_long_answers": false,
+     "handed_over": "file"
+    }
+   ]
+  }
+ ],
+ "prompt_only": {
+  "runs": [
+   {
+    "request": "map-biology",
+    "assistant": "claude",
+    "handed_over": "chat",
+    "draft_imports": false,
+    "errors": 1,
+    "warnings": 0,
+    "errors_about": [
+     "verb"
+    ],
+    "long_answers": false
+   },
+   {
+    "request": "map-biology",
+    "assistant": "gemini",
+    "handed_over": "chat",
+    "draft_imports": false,
+    "errors": 1,
+    "warnings": 0,
+    "errors_about": [
+     "verb"
+    ],
+    "long_answers": false
+   },
+   {
+    "request": "map-biology",
+    "assistant": "opus",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "map-biology",
+    "assistant": "neon",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "map-government",
+    "assistant": "claude",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "map-government",
+    "assistant": "gemini",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "map-government",
+    "assistant": "opus",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "map-government",
+    "assistant": "neon",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "map-algebra-notes",
+    "assistant": "claude",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "map-algebra-notes",
+    "assistant": "gemini",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "map-algebra-notes",
+    "assistant": "opus",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "map-algebra-notes",
+    "assistant": "neon",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "map-spanish",
+    "assistant": "claude",
+    "handed_over": "chat",
+    "draft_imports": false,
+    "errors": 3,
+    "warnings": 0,
+    "errors_about": [
+     "verb"
+    ],
+    "long_answers": false
+   },
+   {
+    "request": "map-spanish",
+    "assistant": "gemini",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "map-spanish",
+    "assistant": "opus",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "map-spanish",
+    "assistant": "neon",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "map-statistics",
+    "assistant": "claude",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "map-statistics",
+    "assistant": "gemini",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "map-statistics",
+    "assistant": "opus",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "map-statistics",
+    "assistant": "neon",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "unit-photosynthesis",
+    "assistant": "claude",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "unit-photosynthesis",
+    "assistant": "gemini",
+    "handed_over": "chat",
+    "draft_imports": false,
+    "errors": 1,
+    "warnings": 0,
+    "errors_about": [
+     "layout"
+    ],
+    "long_answers": true
+   },
+   {
+    "request": "unit-photosynthesis",
+    "assistant": "opus",
+    "handed_over": "chat",
+    "draft_imports": false,
+    "errors": 3,
+    "warnings": 1,
+    "errors_about": [
+     "question type",
+     "answer key",
+     "layout"
+    ],
+    "long_answers": true
+   },
+   {
+    "request": "unit-photosynthesis",
+    "assistant": "neon",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": true
+   },
+   {
+    "request": "unit-quadratics",
+    "assistant": "claude",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 1,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "unit-quadratics",
+    "assistant": "gemini",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "unit-quadratics",
+    "assistant": "opus",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "unit-quadratics",
+    "assistant": "neon",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": false
+   },
+   {
+    "request": "unit-weathering-second",
+    "assistant": "claude",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": true
+   },
+   {
+    "request": "unit-weathering-second",
+    "assistant": "gemini",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": true
+   },
+   {
+    "request": "unit-weathering-second",
+    "assistant": "opus",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": true
+   },
+   {
+    "request": "unit-weathering-second",
+    "assistant": "neon",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": true
+   },
+   {
+    "request": "unit-civil-rights",
+    "assistant": "claude",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": true
+   },
+   {
+    "request": "unit-civil-rights",
+    "assistant": "gemini",
+    "handed_over": "chat",
+    "draft_imports": false,
+    "errors": 1,
+    "warnings": 0,
+    "errors_about": [
+     "answer key"
+    ],
+    "long_answers": true
+   },
+   {
+    "request": "unit-civil-rights",
+    "assistant": "opus",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": true
+   },
+   {
+    "request": "unit-civil-rights",
+    "assistant": "neon",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": true
+   },
+   {
+    "request": "unit-poetry",
+    "assistant": "claude",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 1,
+    "errors_about": [],
+    "long_answers": true
+   },
+   {
+    "request": "unit-poetry",
+    "assistant": "gemini",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": true
+   },
+   {
+    "request": "unit-poetry",
+    "assistant": "opus",
+    "handed_over": "chat",
+    "draft_imports": true,
+    "errors": 0,
+    "warnings": 0,
+    "errors_about": [],
+    "long_answers": true
+   },
+   {
+    "request": "unit-poetry",
+    "assistant": "neon",
+    "handed_over": "chat",
+    "draft_imports": false,
+    "errors": 1,
+    "warnings": 0,
+    "errors_about": [
+     "too long"
+    ],
+    "long_answers": true
+   }
+  ]
+ }
+}

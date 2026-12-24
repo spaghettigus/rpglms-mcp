@@ -1,0 +1,68 @@
+# Ten made-up requests, worded the way a teacher might. None of them asks for a check.
+# The first four rounds used four others, for younger grades than RPGLMS is made for.
+
+[map-biology]
+kind = "course_map"
+text = "I teach 10th grade biology. Make me a course map for the year that I can import into RPGLMS."
+
+[map-government]
+kind = "course_map"
+text = """
+I need a course map for RPGLMS. It's a one-semester U.S. government class for seniors. Topics: \
+foundations and the Constitution, the three branches, federalism, civil liberties, elections and \
+participation."""
+
+[map-algebra-notes]
+kind = "course_map"
+text = """
+can you turn these notes into something rpglms will import as a course map?? algebra 1, 9th grade
+wk 1-3 expressions, order of ops, like terms
+wk 4-8 solving equations (1 step, 2 step, both sides) + inequalities
+functions?? f(x), domain/range - after thanksgiving
+slope, y=mx+b, graphing lines, parallel/perp
+systems - graphing, substitution, elimination
+exponents + polynomials if time. factoring def on the final"""
+
+[map-spanish]
+kind = "course_map"
+text = """
+Build an RPGLMS course map for Spanish 1 in high school. I want units on introductions, family, \
+school, food, and travel, with the grammar that goes with each one."""
+
+[map-statistics]
+kind = "course_map"
+text = """
+Please write a course map for an intro statistics elective, grades 11-12, and give me the text to \
+paste into RPGLMS. We cover describing data, normal distributions, sampling and experiments, \
+probability, confidence intervals, and hypothesis tests."""
+
+[unit-photosynthesis]
+kind = "unit_guide"
+text = """
+Write a unit on photosynthesis and cellular respiration for 9th grade biology, with quiz questions, \
+that I can import into RPGLMS."""
+
+[unit-quadratics]
+kind = "unit_guide"
+text = """
+I need an RPGLMS unit for Algebra 2 on factoring quadratics and the quadratic formula. Include \
+vocabulary and a few practice questions for each lesson."""
+
+[unit-weathering-second]
+kind = "unit_guide"
+text = """
+I'm adding a second unit to my 9th grade earth science course in RPGLMS. This one is on soil and \
+weathering, with terms and questions. The course already defines these terms: Erosion, Sediment, \
+Runoff, Watershed, Bedrock, Deposition."""
+
+[unit-civil-rights]
+kind = "unit_guide"
+text = """
+Create a unit on the civil rights movement from 1954 to 1968 for 11th grade U.S. history. I'll be \
+importing it into RPGLMS. Please include key people, events, and assessment questions."""
+
+[unit-poetry]
+kind = "unit_guide"
+text = """
+Make an RPGLMS unit about figurative language in poetry for 9th grade: simile, metaphor, \
+personification, hyperbole, and symbolism. Add multiple choice questions."""

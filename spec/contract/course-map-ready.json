@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "path": "/v1/import/check",
+  "request": {
+    "kind": "course_map",
+    "text": "Big Idea: Water shapes the land it crosses.\nGQ: How does water move through a watershed?\nObj: Explain how slope moves water downhill.\nTerm: Watershed — Land that drains to one river.\nObj: Compare a stream with a river.\n"
+  },
+  "status": 200,
+  "response": {
+    "ready": true,
+    "problem_count": 0,
+    "problems": [],
+    "counts": {
+      "units": 1,
+      "paths": 1,
+      "lessons": 2,
+      "terms": 1,
+      "questions": 0
+    },
+    "questions": []
+  }
+}

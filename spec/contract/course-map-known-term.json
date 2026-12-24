@@ -1,0 +1,41 @@
+{
+  "method": "POST",
+  "path": "/v1/import/check",
+  "courses": [
+    {
+      "id": "5b0c9a52-6c1f-4a38-9d53-1f0a2f6f7d10",
+      "title": "Rivers and Deltas",
+      "units": 3,
+      "terms": [
+        "Erosion",
+        "watershed"
+      ]
+    }
+  ],
+  "request": {
+    "kind": "course_map",
+    "text": "Big Idea: Water shapes the land it crosses.\nGQ: How does water move through a watershed?\nObj: Explain how slope moves water downhill.\nTerm: Watershed — Land that drains to one river.\nObj: Compare a stream with a river.\n",
+    "course_id": "5b0c9a52-6c1f-4a38-9d53-1f0a2f6f7d10"
+  },
+  "status": 200,
+  "response": {
+    "ready": true,
+    "problem_count": 1,
+    "problems": [
+      {
+        "line": 4,
+        "severity": "warning",
+        "message": "The course already has the term \"Watershed\", so the import keeps the course's own definition.",
+        "fix": null
+      }
+    ],
+    "counts": {
+      "units": 1,
+      "paths": 1,
+      "lessons": 2,
+      "terms": 1,
+      "questions": 0
+    },
+    "questions": []
+  }
+}

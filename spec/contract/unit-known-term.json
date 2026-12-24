@@ -1,0 +1,41 @@
+{
+  "method": "POST",
+  "path": "/v1/import/check",
+  "courses": [
+    {
+      "id": "5b0c9a52-6c1f-4a38-9d53-1f0a2f6f7d10",
+      "title": "Rivers and Deltas",
+      "units": 3,
+      "terms": [
+        "Erosion",
+        "watershed"
+      ]
+    }
+  ],
+  "request": {
+    "kind": "unit_guide",
+    "text": "## Path 1: Moving water\n> How does water move through a watershed?\n### Node 1.1: Explain how slope moves water downhill.\n#### Key Terms\n- **Watershed** — Land that drains to one river.\n",
+    "course_id": "5b0c9a52-6c1f-4a38-9d53-1f0a2f6f7d10"
+  },
+  "status": 200,
+  "response": {
+    "ready": false,
+    "problem_count": 1,
+    "problems": [
+      {
+        "line": 5,
+        "severity": "error",
+        "message": "The course already has the Key Term \"Watershed\".",
+        "fix": "Remove this Key Term, or give it another name."
+      }
+    ],
+    "counts": {
+      "units": 1,
+      "paths": 1,
+      "lessons": 1,
+      "terms": 1,
+      "questions": 0
+    },
+    "questions": []
+  }
+}

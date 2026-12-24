@@ -1,0 +1,22 @@
+[
+  {
+    "client_id": "https://claude.ai/oauth/claude-code-client-metadata",
+    "name": "Claude Code",
+    "redirect_uris": ["http://localhost/callback", "http://127.0.0.1/callback"]
+  },
+  {
+    "client_id": "https://claude.ai/oauth/mcp-oauth-client-metadata",
+    "name": "Claude",
+    "redirect_uris": ["https://claude.ai/api/mcp/auth_callback"]
+  },
+  {
+    "client_id": "https://chatgpt.com/oauth/client.json",
+    "name": "ChatGPT",
+    "redirect_uris": ["https://chatgpt.com/connector_platform_oauth_redirect"]
+  },
+  {
+    "client_id": "https://vscode.dev/oauth/client-metadata.json",
+    "name": "Visual Studio Code",
+    "redirect_uris": ["http://127.0.0.1:33418/"]
+  }
+]

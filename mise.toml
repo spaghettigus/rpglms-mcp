@@ -1,0 +1,5 @@
+# Toolchain versions for local work and CI. `mise install` fetches all of them.
+[tools]
+python = "3.14"
+uv = "0.14"
+just = "1"

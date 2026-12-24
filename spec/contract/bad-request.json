@@ -1,0 +1,12 @@
+{
+  "method": "POST",
+  "path": "/v1/import/check",
+  "request": {
+    "kind": "other",
+    "text": ""
+  },
+  "status": 400,
+  "response": {
+    "error": "bad_request"
+  }
+}

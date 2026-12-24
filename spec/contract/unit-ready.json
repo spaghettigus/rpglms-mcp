@@ -1,0 +1,33 @@
+{
+  "method": "POST",
+  "path": "/v1/import/check",
+  "request": {
+    "kind": "unit_guide",
+    "text": "## Path 1: Moving water\n> How does water move through a watershed?\n### Node 1.1: Explain how slope moves water downhill.\n#### Key Terms\n- **Watershed** — Land that drains to one river.\n#### Questions\n**Q1.** (Multiple Choice · Understand) Which way does water run?\n- **A.** Downhill\n- **B.** Uphill\n- **C.** Only north\n- **D.** Only in rain\n**Answer Key:** A. Downhill\n"
+  },
+  "status": 200,
+  "response": {
+    "ready": true,
+    "problem_count": 0,
+    "problems": [],
+    "counts": {
+      "units": 1,
+      "paths": 1,
+      "lessons": 1,
+      "terms": 1,
+      "questions": 1
+    },
+    "questions": [
+      {
+        "line": 7,
+        "choices": [
+          "Downhill",
+          "Uphill",
+          "Only north",
+          "Only in rain"
+        ],
+        "answer": "Downhill"
+      }
+    ]
+  }
+}

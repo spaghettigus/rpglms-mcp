@@ -1,0 +1,29 @@
+{
+  "method": "POST",
+  "path": "/v1/import/check",
+  "request": {
+    "kind": "course_map",
+    "text": "Big Idea: An equation stays true when both sides change together.\nGQ: How do you find a number you can't see?\nObj: Simplify equations with like terms.\nObj: Explain why both sides of an equation change together.\n"
+  },
+  "status": 200,
+  "response": {
+    "ready": false,
+    "problem_count": 1,
+    "problems": [
+      {
+        "line": 3,
+        "severity": "error",
+        "message": "Obj on line 3 needs a listed verb first.",
+        "fix": "Use a listed verb that fits, such as \"Solve equations with like terms.\""
+      }
+    ],
+    "counts": {
+      "units": 1,
+      "paths": 1,
+      "lessons": 2,
+      "terms": 0,
+      "questions": 0
+    },
+    "questions": []
+  }
+}
