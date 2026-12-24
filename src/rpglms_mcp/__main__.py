@@ -95,9 +95,9 @@ def _names(netloc: str, scheme: str) -> list[str]:
 
 def read_setting(name: str) -> str:
     """A secret saved with a line break at its end would spoil every request."""
-    value = os.environ[name].strip()
+    value = os.environ.get(name, "").strip()
     if not value:
-        raise ValueError(f"{name} is empty")
+        raise ValueError(f"{name} isn't set")
     return value
 
 
@@ -133,7 +133,7 @@ async def serve() -> None:
             port=int(os.environ.get("PORT", "8000")),
             access_log=False,
             log_config=None,  # Its lines go through set_up_logs too.
-            limit_concurrency=MAX_CALLERS,
+            limit_concurrency=MAX_CALLERS + 1,  # It refuses the one that reaches this number.
         )
         await uvicorn.Server(config).serve()
 

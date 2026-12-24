@@ -23,7 +23,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
       - run: just verify
-      # A missing dependency fails here instead of at the first start.
+      # The image has to start with the settings in docs/setup.md and answer its health check.
       - run: |
           docker build --quiet --tag rpglms-mcp .
-          docker run --rm rpglms-mcp python -c "import rpglms_mcp.__main__"
+          docker run --detach --publish 8000:8000 \
+            --env RPGLMS_URL=https://api.example.com --env RPGLMS_KEY=not-a-real-key \
+            --env ISSUER=https://app.example.com --env ADDRESS=https://mcp.example.com/mcp \
+            rpglms-mcp
+          curl --fail --silent --show-error --retry 10 --retry-delay 1 --retry-all-errors \
+            http://127.0.0.1:8000/health

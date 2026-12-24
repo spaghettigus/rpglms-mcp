@@ -3,6 +3,7 @@
 import asyncio
 import json
 import logging
+import socket
 import sys
 import time
 from collections.abc import AsyncIterator
@@ -11,6 +12,7 @@ from dataclasses import dataclass
 from typing import cast
 
 import httpx2
+import jwt
 import pytest
 import uvicorn
 from mcp import Client
@@ -27,7 +29,7 @@ from rpglms_mcp.__main__ import (
 )
 from rpglms_mcp.limits import REQUESTS_A_MINUTE
 from rpglms_mcp.rpglms import MAX_DRAFT_CHARS, Rpglms
-from rpglms_mcp.signin import Keys
+from rpglms_mcp.signin import CLAIMS, Keys
 from spec.signin.target import Target, standin_target
 
 ADDRESS = "https://mcp.example/mcp"
@@ -48,6 +50,12 @@ async def signed() -> AsyncIterator[Signed]:
         token = (await target.connect())["access_token"]
         target.http.headers["Authorization"] = f"Bearer {token}"
         yield Signed(target.http, target, token)
+
+
+async def test_what_a_token_says(signed: Signed) -> None:
+    said = jwt.decode(signed.token, options={"verify_signature": False})
+    assert set(said) == {*CLAIMS, "jti"}, "and no name or email"
+    assert said["exp"] - said["iat"] == 600
 
 
 async def test_a_client_can_use_it(signed: Signed) -> None:
@@ -225,7 +233,6 @@ async def test_the_real_server_asks_who_is_there(monkeypatch: pytest.MonkeyPatch
     async def one_request(server: uvicorn.Server) -> None:
         # Its own log would go around the filter, and its access log would hold addresses.
         assert (server.config.log_config, server.config.access_log) == (None, False)
-        assert server.config.limit_concurrency == MAX_CALLERS
         transport = httpx2.ASGITransport(app=cast(ASGIApp, server.config.app))
         async with httpx2.AsyncClient(transport=transport) as http:
             answers.append((await http.post(ADDRESS, json={})).status_code)
@@ -252,6 +259,37 @@ async def test_the_real_server_asks_who_is_there(monkeypatch: pytest.MonkeyPatch
     assert for_keys.timeout.read is not None and for_keys.timeout.read <= 5
 
 
+async def test_how_many_connections_one_copy_takes(monkeypatch: pytest.MonkeyPatch) -> None:
+    answers = []
+    real_serve = uvicorn.Server.serve
+
+    async def with_a_crowd(server: uvicorn.Server) -> None:
+        place = socket.create_server(("127.0.0.1", 0))
+        serving = asyncio.create_task(real_serve(server, sockets=[place]))
+        silent: list[asyncio.StreamWriter] = []
+        async with httpx2.AsyncClient(timeout=5) as http:
+            for how_many in (MAX_CALLERS - 1, MAX_CALLERS):
+                while len(silent) < how_many:
+                    silent.append((await asyncio.open_connection(*place.getsockname()))[1])
+                while len(server.server_state.connections) < how_many:
+                    await asyncio.sleep(0.01)
+                asked = await http.get(
+                    f"http://127.0.0.1:{place.getsockname()[1]}/health",
+                    headers={"Connection": "close"},
+                )
+                answers.append(asked.status_code)
+        for writer in silent:
+            writer.close()
+        server.should_exit = True
+        await serving
+
+    monkeypatch.setattr(uvicorn.Server, "serve", with_a_crowd)
+    for name, value in SETTINGS.items():
+        monkeypatch.setenv(name, value)
+    await serve()
+    assert answers == [200, 503], "the last one there's room for, and one too many"
+
+
 @pytest.mark.parametrize("name", SETTINGS)
 async def test_a_server_missing_a_setting_does_not_start(
     name: str, monkeypatch: pytest.MonkeyPatch
@@ -259,10 +297,10 @@ async def test_a_server_missing_a_setting_does_not_start(
     for other, value in SETTINGS.items():
         monkeypatch.setenv(other, value)
     monkeypatch.setenv(name, " \n")
-    with pytest.raises(ValueError, match=name):
+    with pytest.raises(ValueError, match=f"{name} isn't set"):
         await serve()
     monkeypatch.delenv(name)
-    with pytest.raises(KeyError, match=name):
+    with pytest.raises(ValueError, match=f"{name} isn't set"):
         await serve()
 
 

@@ -120,6 +120,14 @@ def test_how_often_the_last_draft_was_not_checked() -> None:
     assert [len(unchecked(RUNS, who)) for who in ("gemini", "opus", "neon")] == [1, 0, 0]
 
 
+def test_how_many_of_the_forty_were_not_checked() -> None:
+    everyone = ("claude", "gemini", "opus", "neon")
+    skipped = [run for who in everyone for run in unchecked(SERVER, who)]
+    assert all(map(handed_over_would_import, skipped))
+    said = f"In {len(skipped)} of the {len(SERVER)} sessions the assistant handed over a draft it"
+    assert f"{said} hadn't checked." in README
+
+
 def test_the_new_wording_did_not_help() -> None:
     after = [run for run in rounds()[5] if run["assistant"] == "claude"]
     before = [run for runs in rounds()[:5] for run in runs if run["assistant"] == "claude"]
