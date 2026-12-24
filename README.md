@@ -147,8 +147,8 @@ assistant is told to say so.
 problems. The tests send a student's name through each kind of failure and look for it afterward. The assistant keeps
 its own history, though, so leave students' names out of a draft.
 
-**It's stateless.** Any copy can answer any request, and none of them keeps a draft. The limits below are counted in
-memory, so each copy counts its own.
+**It's stateless.** Any copy can answer any request, and none of them keeps a draft. [The
+limits](docs/setup.md#run-the-server-by-itself) are counted in memory, so each copy counts its own.
 
 The server is Python, on the official [MCP SDK](https://github.com/modelcontextprotocol/python-sdk). The tests use its
 in-memory client, so they go through the real protocol.

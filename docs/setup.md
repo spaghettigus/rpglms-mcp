@@ -143,7 +143,7 @@ The rules live behind the first three of these routes. The other two are for sig
 | `GET /oauth/jwks` | The public keys that sign the tokens |
 | `POST /oauth/token` | A one-minute token for the courses, traded for the person's own |
 
-Those five are what this server calls. Your platform also needs its own OAuth sign-in, because the assistant goes there
+This server calls all five at `RPGLMS_URL`, even when `ISSUER` is somewhere else. Your platform also needs its own OAuth sign-in, because the assistant goes there
 itself. It finds the way from `/.well-known/oauth-authorization-server` at `ISSUER`.
 
 - **A small version of everything:** [`demo/standin.py`](../demo/standin.py) has the import routes, and
@@ -166,7 +166,7 @@ itself. It finds the way from `/.well-known/oauth-authorization-server` at `ISSU
 | `ISSUER has to be written as ...` | It has a capital letter or a slash at the end | Copy the address from the message |
 | `RPGLMS_URL has to start with https://` | Over plain `http://`, anyone on the way could read a token | Use `https://`, or an address on your own computer |
 | `ADDRESS has to be a whole address` | The path is missing | Add it, like `/mcp` |
-| `Input should be a valid URL` | An address doesn't start with `https://` | Write all of it |
+| `Input should be a valid URL` | The `https://` is missing, or it isn't an address | Write all of it, like `https://api.example.com` |
 
 **Connecting to it**
 

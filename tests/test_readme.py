@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 from demo.signin import ACCESS_LASTS, ASK_AGAIN, AT_MOST, CODE_LASTS, TRADED_LASTS
+from demo.standin import VERBS
 from rpglms_mcp.__main__ import LIMITS, MAX_CALLERS
 from rpglms_mcp.limits import REQUESTS_A_MINUTE, REQUESTS_AT_ONCE
 from rpglms_mcp.rpglms import CALLS_A_MINUTE, MAX_DRAFT_CHARS
@@ -34,6 +35,11 @@ def test_how_much_one_connection_gets() -> None:
     a_minute = f"{REQUESTS_A_MINUTE} of the {CALLS_A_MINUTE} a minute that everybody shares"
     assert f"{at_once}, and {a_minute}" in SECURITY
     assert f"One copy takes {MAX_CALLERS} connections" in README
+
+
+def test_the_stand_in_refuses_the_verbs_the_page_names() -> None:
+    named = re.search(r'isn\'t on it, like "(\w+)" or "(\w+)"', README)
+    assert named and not set(named.groups()) & set(VERBS)
 
 
 def test_which_assistants_can_connect() -> None:

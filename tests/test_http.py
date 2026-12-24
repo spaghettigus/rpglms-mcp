@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from typing import cast
 
 import httpx2
+import jwt
 import pytest
 import uvicorn
 from mcp import Client
@@ -28,7 +29,7 @@ from rpglms_mcp.__main__ import (
 )
 from rpglms_mcp.limits import REQUESTS_A_MINUTE
 from rpglms_mcp.rpglms import MAX_DRAFT_CHARS, Rpglms
-from rpglms_mcp.signin import Keys
+from rpglms_mcp.signin import CLAIMS, Keys
 from spec.signin.target import Target, standin_target
 
 ADDRESS = "https://mcp.example/mcp"
@@ -49,6 +50,12 @@ async def signed() -> AsyncIterator[Signed]:
         token = (await target.connect())["access_token"]
         target.http.headers["Authorization"] = f"Bearer {token}"
         yield Signed(target.http, target, token)
+
+
+async def test_what_a_token_says(signed: Signed) -> None:
+    said = jwt.decode(signed.token, options={"verify_signature": False})
+    assert set(said) == {*CLAIMS, "jti"}, "and no name or email"
+    assert said["exp"] - said["iat"] == 600
 
 
 async def test_a_client_can_use_it(signed: Signed) -> None:
