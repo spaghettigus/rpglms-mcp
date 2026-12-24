@@ -217,6 +217,7 @@ async def _loop(
         sent["max_tokens"] = room
         step: JsonObject = {"call": len(steps) + 1, "max_tokens": room}
         steps.append(step)
+        say(f"Claude, call {len(steps)} of at most {settings.max_steps}")
         try:
             reply = await anyio.to_thread.run_sync(ask, sent, abandon_on_cancel=True)
             usage = cast(JsonObject, reply["usage"])

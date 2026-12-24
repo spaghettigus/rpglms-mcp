@@ -31,3 +31,16 @@ attack: install
 # Print the study's table from its recorded results. Makes no model call.
 study: install
     uv run python -m study.report
+
+# Watch the agent draft a unit, fix it and stop for your yes. It plays a recorded run, so it's free.
+demo-agent: install
+    uv run python -m agent --play
+
+# Have the agent draft a unit: just agent "a unit on ratios for grade 6". It calls Claude and costs money.
+[positional-arguments]
+agent *args: install
+    uv run python -m agent "$@"
+
+# Take each of the agent's rules out in turn, and see a test fail for it. Takes a minute or two.
+break-agent: install
+    uv run python -m tests.break_the_agent
