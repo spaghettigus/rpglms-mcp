@@ -33,6 +33,7 @@ write, like a course's name or notes you pasted from somewhere. Each row has a t
 | Hand you text that didn't pass the check | Code holds the draft and sends it to the check, so the model can't check one text and show you another. Any change after a check means it hasn't passed |
 | Run up a bill | Before each call, the agent adds up the most that call could cost. If that would pass the cap, the call isn't made. It also has a limit on calls |
 | Write over a file | It stops before it starts if a file is already there |
+| Read what you asked for | Your request, your notes, your courses' names and the draft go to Anthropic, because Claude writes the draft. Each run also keeps the request and the draft in a folder on your disk, which git ignores. Leave students' names out of both |
 | Find a key in a recording | A recording has what Claude was sent and what it said. It holds no key, and the signatures and message ids are replaced |
 
 ## Aim the attacks at a server of your own

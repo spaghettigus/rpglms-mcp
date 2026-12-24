@@ -142,7 +142,7 @@ The model picks what to do next. These are held by code, and each has a test tha
 - **Tools run only when Claude stopped to use one.** A reply that was cut off or refused runs nothing.
 - **Who says yes.** Only a person at the keyboard, and only about text that passed.
 
-The loop is plain Python on Anthropic's Messages API, with no framework and without the SDK's tool runner. I wrote it
+The loop is plain Python on Anthropic's Messages API, with no framework and without the SDK's tool runner. It's written
 out because the loop is the part worth reading. `just break-agent` takes each rule out in turn and shows the test that
 fails.
 
@@ -186,10 +186,10 @@ or if that draft didn't go through RPGLMS's real import.
   left it out, and both times the agent told the teacher about the line.
 - **They cost $3.19 in all,** from $0.20 to $0.41 a run. Each took 76 to 120 seconds.
 
-Somebody who didn't write the agent then read five of the runs beside their scores. They found my first count of
-questions had those 25 other kinds in it, and I fixed that before any number went on a page. They worked out 16 answer
-keys by hand in two math drafts and found all 16 right. They also found one run where the model told the teacher the
-math check "couldn't read" answers that it had never sent. The list the agent prints under that came from code, and it
+A separate review then read five of the runs beside their scores. It found my first count of questions had those 25
+other kinds in it, and I fixed that before any number went on a page. It worked out 16 answer keys by hand in two math
+drafts and found all 16 right. It also found one run where the model told the teacher the math check "couldn't read"
+answers that it had never sent. The list the agent prints under that came from code, and it
 was right.
 
 That's ten runs of one model, on requests I made up. Each ran once, so I can't say how much a run changes from one day
