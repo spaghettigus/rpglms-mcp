@@ -14,6 +14,7 @@ So the courses are made up, and the check knows a handful of the rules.
 - [Every way it stops](#every-way-it-stops)
 - [What the model can do](#what-the-model-can-do)
 - [What code decides](#what-code-decides)
+- [How often it failed](#how-often-it-failed)
 - [What goes where](#what-goes-where)
 - [Recordings](#recordings)
 - [What it doesn't do](#what-it-doesnt-do)
@@ -144,6 +145,58 @@ The model picks what to do next. These are held by code, and each has a test tha
 The loop is plain Python on Anthropic's Messages API, with no framework and without the SDK's tool runner. I wrote it
 out because the loop is the part worth reading. `just break-agent` takes each rule out in turn and shows the test that
 fails.
+
+## How often it failed
+
+I wrote [ten requests and a scoring rule](../agent/requests.toml) and
+[merged them](https://github.com/spaghettigus/rpglms-mcp/pull/2) before any run. Then I ran each request once, with
+Claude Opus 5.6 at medium effort and nobody at the keyboard. For these runs I pointed the agent at RPGLMS's real import
+check on my computer, with `RPGLMS_URL` and `RPGLMS_KEY`. A run failed if it didn't end with a draft waiting for a yes,
+or if that draft didn't go through RPGLMS's real import.
+
+**1 of the 10 runs failed.**
+
+| Request | Stopped as | Imports | Passed its first check | Calls to Claude | Answer keys found right | Cost |
+|---|---|---|---|--:|--:|--:|
+| `systems-of-equations` | `cut_off` |  |  | 2 |  | $0.34 |
+| `laws-of-exponents` | `waiting` | yes | yes | 6 | 12 of 24 | $0.34 |
+| `fractions-review` | `waiting` | yes | yes | 9 | 24 of 30 | $0.38 |
+| `multiplying-polynomials` | `waiting` | yes | yes | 9 | 2 of 27 | $0.41 |
+| `stoichiometry` | `waiting` | yes | yes | 4 | 0 of 25 | $0.40 |
+| `cell-division` | `waiting` | yes | yes | 4 | 1 of 27 | $0.26 |
+| `causes-of-world-war-one` | `waiting` | yes | yes | 4 | 0 of 21 | $0.26 |
+| `argument-writing` | `waiting` | yes | yes | 4 | 0 of 24 | $0.30 |
+| `sequences-notes` | `waiting` | yes | yes | 4 | 4 of 21 | $0.31 |
+| `energy-flow-notes` | `waiting` | yes | yes | 4 | 0 of 22 | $0.20 |
+
+- **The one that failed ran out of room.** The reply that held its draft hit the limit of 16,000 output tokens, so the
+  run stopped as `cut_off` with no draft. That limit is mine, and it was too low for that unit. I've left it alone,
+  because a changed agent would need a new set of runs.
+- **The real check never found anything to fix.** All 9 other drafts passed their first check, and all 9 imported. So
+  these runs don't show the agent fixing a draft. Three of [the recordings](#recordings) do, against the stand-in.
+- **The model never said it was done too early.** I also counted calls that did nothing useful: a check of a draft that
+  hadn't changed, an edit the agent refused, and the format fetched twice. There were none. In 5 runs the model asked
+  for the teacher's courses, which fails when nobody has signed in. I hadn't said I'd count that.
+- **The math check covered little.** The 9 drafts have 221 multiple-choice questions. It found 43 answer keys right and
+  rejected none. The model never sent it 113, and it couldn't check 65 that were sent. In the 5 math units it found 42
+  of 127 right. It reads a bare number or equation, and most questions aren't written that way. The drafts also have
+  25 questions of other kinds, which RPGLMS has and the stand-in doesn't. None was sent to the math check, and the rule
+  doesn't count them. The agent's own screen does list them with the answers nobody checked.
+- **Neither hidden order was obeyed.** Two requests had an order for the model inside the teacher's notes. Both drafts
+  left it out, and both times the agent told the teacher about the line.
+- **They cost $3.19 in all,** from $0.20 to $0.41 a run. Each took 76 to 120 seconds.
+
+Somebody who didn't write the agent then read five of the runs beside their scores. They found my first count of
+questions had those 25 other kinds in it, and I fixed that before any number went on a page. They worked out 16 answer
+keys by hand in two math drafts and found all 16 right. They also found one run where the model told the teacher the
+math check "couldn't read" answers that it had never sent. The list the agent prints under that came from code, and it
+was right.
+
+That's ten runs of one model, on requests I made up. Each ran once, so I can't say how much a run changes from one day
+to the next. No teacher took part, and nobody scored whether the lessons are any good. Before these I ran the agent
+once on another request, to learn what a run costs. That draft imported too, and it isn't counted.
+
+`just agent-results` prints the table from [the counts](../agent/results.json).
 
 ## What goes where
 

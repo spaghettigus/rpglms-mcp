@@ -37,6 +37,10 @@ study: install
 demo-agent: install
     uv run python -m agent --play
 
+# Print the table of the agent's measured runs from agent/results.json.
+agent-results: install
+    uv run python -m agent.report
+
 # Have the agent draft a unit: just agent "a unit on inequalities for Algebra 1". It calls Claude and costs money.
 [positional-arguments]
 agent *args: install
