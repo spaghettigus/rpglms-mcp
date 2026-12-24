@@ -259,10 +259,10 @@ async def test_a_server_missing_a_setting_does_not_start(
     for other, value in SETTINGS.items():
         monkeypatch.setenv(other, value)
     monkeypatch.setenv(name, " \n")
-    with pytest.raises(ValueError, match=name):
+    with pytest.raises(ValueError, match=f"{name} isn't set"):
         await serve()
     monkeypatch.delenv(name)
-    with pytest.raises(KeyError, match=name):
+    with pytest.raises(ValueError, match=f"{name} isn't set"):
         await serve()
 
 

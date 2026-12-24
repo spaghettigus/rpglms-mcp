@@ -95,9 +95,9 @@ def _names(netloc: str, scheme: str) -> list[str]:
 
 def read_setting(name: str) -> str:
     """A secret saved with a line break at its end would spoil every request."""
-    value = os.environ[name].strip()
+    value = os.environ.get(name, "").strip()
     if not value:
-        raise ValueError(f"{name} is empty")
+        raise ValueError(f"{name} isn't set")
     return value
 
 

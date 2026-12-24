@@ -40,7 +40,7 @@ COURSES = {
     "ana": (Course("c-algebra", "Algebra 1", 1, ("Slope",)),),
 }
 
-VERBS = ("Explain", "Compare", "Solve", "Predict", "Identify", "Justify")
+VERBS = ("Explain", "Compare", "Solve", "Identify", "Justify")
 SWAPS = {"Simplify": "Solve", "Discuss": "Explain", "List": "Identify"}
 
 FORMATS = {
