@@ -18,14 +18,14 @@ from datetime import date, datetime
 from pathlib import Path
 
 from ed_eval.harness import JsonObject
-from ed_eval.math_verify import ClaimStatus
+from ed_eval.math_verify import ClaimStatus, Reason
 
 from agent.claude import EFFORT, EFFORTS, MODEL, Ask, ClaudeFailed, ask_claude
 from agent.connect import signed_in, with_a_key
 from agent.cost import Budget, UnknownModel
 from agent.loop import EXIT_CODES, No, Note, Person, Review, Settings, Yes, run
 from agent.recordings import FOLDER, Faulty, OldRecording, Tape, play, prompt_fingerprint
-from agent.tools import WHY_SKIPPED, Answer, Server
+from agent.tools import Answer, Server
 from demo.standin import PEOPLE
 
 DEMO = "unit"
@@ -98,19 +98,32 @@ def screen(review: Review) -> str:
     return "\n".join(lines)
 
 
+NOT_SENT = "The agent didn't send it to the math check"
+NOT_READ = {
+    Reason.GIVEN_NOT_IN_STEM: "It was checked against something that isn't in the question's words",
+    Reason.KEY_SKIPPED: "The math check can't read the marked answer",
+    Reason.OPTION_SKIPPED: "The math check can't read one of the other choices",
+}
+
+
 def _math(answers: tuple[Answer, ...]) -> list[str]:
+    """One line for each reason an answer wasn't checked, so a long quiz stays short here."""
     if not answers:
         return ["The draft has no multiple-choice questions, so there was no math to check."]
     right = sum(a.math is not None and a.math.status is ClaimStatus.VERIFIED for a in answers)
     if right == len(answers):
         return [f"The math check found all {right} answer keys right."]
-    lines = [f"The math check found {right} of {len(answers)} answer keys right. The others:"]
+    why: dict[str, list[int]] = {}
     for answer in answers:
         if answer.math is None:
-            lines.append(f"  - line {answer.line}: not checked. The agent didn't send it.")
+            why.setdefault(NOT_SENT, []).append(answer.line)
         elif answer.math.status is ClaimStatus.SKIPPED and answer.math.reason is not None:
-            why = WHY_SKIPPED.get(answer.math.reason, answer.math.reason.value)
-            lines.append(f"  - line {answer.line}: not checked, because {why}")
+            reason = NOT_READ.get(answer.math.reason, answer.math.reason.value)
+            why.setdefault(reason, []).append(answer.line)
+    lines = [f"The math check found {right} of {len(answers)} answer keys right. The others:"]
+    for reason, where in why.items():
+        on = "line" if len(where) == 1 else "lines"
+        lines.append(f"  - {reason}: {on} {', '.join(map(str, where))}")
     return [*lines, "An answer that wasn't checked isn't wrong. It means nobody has checked it."]
 
 

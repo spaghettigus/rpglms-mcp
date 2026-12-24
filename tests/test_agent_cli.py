@@ -160,7 +160,7 @@ def test_what_the_person_is_shown() -> None:
     )
     # The same question twice is the same question, so one check covers both.
     assert "The math check found 2 of 3 answer keys right. The others:" in shown
-    assert f"line {lines[1]}: not checked, because the math check can't read the marked" in shown
+    assert f"  - The math check can't read the marked answer: line {lines[1]}\n" in shown
     assert "This run has cost $0.31 so far." in shown and "A yes writes unit.md." in shown
 
 

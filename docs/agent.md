@@ -136,7 +136,7 @@ The model picks what to do next. These are held by code, and each has a test tha
   why you're shown the ones that weren't checked.
 - **The cost.** Before each call, the agent adds what it has spent to the most the next call could cost. If that
   passes the cap, the call isn't made. To do it without asking Claude, it counts one token for each byte it sends, which
-  is about three times too many. So a run can stop with money left, and can't go over.
+  is two to three times too many. So a run can stop with money left, and can't go over.
 - **Tools run only when Claude stopped to use one.** A reply that was cut off or refused runs nothing.
 - **Who says yes.** Only a person at the keyboard, and only about text that passed.
 
