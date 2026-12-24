@@ -9,7 +9,7 @@ I wrote ten requests the way a teacher might: five for a course map and five for
 [`requests.toml`](requests.toml). Every request went to an AI model in a new session, at its medium setting. They all
 ran in Antigravity from the command line, with this server connected and nothing else.
 
-All of this ran before teachers could sign in. Back then, an assistant had to be handed a list of the course's terms.
+All of this ran before the sign-in was built. Back then, an assistant had to be handed a list of the course's terms.
 Now it can name a course, and RPGLMS looks them up.
 
 No request asks for a check. A test keeps words like "always" and "must" out of the tool descriptions. The format RPGLMS
@@ -39,7 +39,7 @@ database. The import agreed with the check every time. It should, because they r
 
 | What I found | What I changed | Since then |
 |---|---|---|
-| The prompt teachers paste had a wrong example, and 4 of 12 drafts passed | I fixed the example and the wording | 22 of 24 passed |
+| The prompt teachers paste had a wrong example | I fixed the example and the wording | More drafts passed. That was a small trial, and its results aren't here |
 | The server could send RPGLMS more calls than it takes, and a failed check left nothing in the log | It sends two at a time, and it logs each failure without the draft | A test covers each one |
 | In round 3, Claude fixed its draft in the check but not in the file it handed over | A passing check says the file has to match | All 80 sessions ended in a draft that imports |
 | In round 4, 2 of the 10 units were written straight into the chat, where copying by hand can drop the marks they need | A passing check asks for a code block or a file | All 30 units came in one or the other |
@@ -47,17 +47,24 @@ database. The import agreed with the check every time. It should, because they r
 | When a draft passed with warnings, the reply listed them and also said to hand over this exact text | I rewrote the reply before round 6 | It didn't help. Claude Sonnet skipped the last check in 10 of 50 sessions before, and in 5 of 10 after |
 | I had never compared the server with the prompt alone | I ran the same requests both ways, and added two models | 33 of 40 with the prompt, 40 of 40 with the server |
 | The server limited how many calls ran at once, but not how many a minute | It takes 60 a minute in all, and 30 from one connection | A test floods it. The rounds above ran before this |
-| Anyone with the address could have used it | Each person needed a key of their own, with a last day | The keys worked, and they're gone. The last row says why |
+| Anyone with the address could have used it | Each person needed a key of their own, with a last day | The keys worked, and they're gone. The row about passing a key around says why |
 | An invited person could still hold up everybody else by sending many requests at once | Each connection gets 5 at a time | A test sends a sixth |
 | A request with one extra field made the MCP library write a draft into the log | The log keeps only the kind of error and where it happened | A test sends that request and searches the log |
-| A key can be passed around, ChatGPT can't send one, and it doesn't say whose courses to show | Teachers sign in with RPGLMS, and the check can see the course | [`spec/signin`](../spec/signin) attacks the sign-in every time the code changes |
+| A key can be passed around, ChatGPT can't send one, and it doesn't say whose courses to show | People sign in with RPGLMS, and the check can see the course | [`spec/signin`](../spec/signin) attacks the sign-in every time the code changes |
+| The attacks on the sign-in only ran against a stand-in | They also run through this server against RPGLMS's own sign-in code, on my computer | 92 of the 111 can run there, and they pass. The first run failed one, on a case only a real connection shows |
+| A flood of forged tokens made RPGLMS stop checking and call every token wrong, so it could tell a teacher their connection had ended | A token it didn't check gets "try again", never "wrong" | A test floods it, and a good token works the next second |
+| I couldn't say which test held which rule in RPGLMS's half | A script removes each rule in turn and runs its test | When I ran it, all 124 turned a test red |
+| Two of my fixes broke something else, and a second review caught both | I took them back and fixed each one closer to its cause | A test holds each one |
+| Logging out on all devices, or resetting a password, left the assistants connected | Both disconnect them now | A test does each one, and checks that nobody else's is touched |
+
+The last five rows are about RPGLMS's half of the sign-in. It isn't live yet and its code is private, so you can't check
+those here.
 
 **What I left alone.** Claude Sonnet handed over a draft it hadn't checked in 15 of its 60 sessions, and 14 of those
 import anyway. Gemini Helium did it once in 60, and the other two never did. I've stopped rewording the reply. The
 server can ask for a check, but it can't make one happen. RPGLMS can, because it checks every draft again at import.
 
-**What's next.** It has to be hosted before a teacher can use it. Then I want to invite a few to try it with requests of
-their own.
+**What's next.** It has to be hosted before anybody can connect to it. After that, it'll be by invitation.
 
 ## What it doesn't show
 
