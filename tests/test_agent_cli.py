@@ -17,7 +17,7 @@ from agent.tools import Draft, Math
 from demo import standin
 from tests.scripted import BAD, GOOD, RIGHT, WHOLE_RUN, Scripted, says, uses
 
-REQUEST = "A unit on one-step equations for grade 7, for my rivers course."
+REQUEST = "A unit on one-step equations for Algebra 1, for my rivers course."
 FOR_A_COURSE = (
     uses(("get_format", {}), ("list_courses", {})),
     uses(("write_draft", {"text": BAD})),
@@ -54,7 +54,7 @@ async def test_a_whole_run_with_the_sign_in_and_nobody_to_say_yes(
     assert "Signing in to the stand-in for RPGLMS as Sam Rivera, a made-up teacher." in printed
     assert 'passed RPGLMS\'s import check for your course "Rivers and Deltas"' in printed
     assert "The math check found all 1 answer keys right." in printed
-    assert "Stopped: waiting." in printed and "6 calls to Claude" in printed
+    assert "Stopped: waiting." in printed and "6 calls to Claude, $" in printed
     assert not (tmp_path / "unit.md").exists()
     courses = claude.requests[1]["messages"][-1]["content"][1]["content"]
     assert [course["id"] for course in json.loads(courses)] == ["c-rivers", "c-water"]

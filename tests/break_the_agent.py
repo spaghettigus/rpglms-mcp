@@ -54,8 +54,8 @@ BREAKS = [
         "A call that died is counted as free",
         LOOP,
         'step["cost"] = round(budget.charge_the_most(sent), 6)\n'
-        "            return Stop.MODEL_ERROR, str(error), None",
-        'step["cost"] = 0.0\n            return Stop.MODEL_ERROR, str(error), None',
+        '            return Stop.MODEL_ERROR, f"{error} {_DIED}", None',
+        'step["cost"] = 0.0\n            return Stop.MODEL_ERROR, f"{error} {_DIED}", None',
     ),
     ("A yes with no person", LOOP, "match await person(review):", "match Yes():"),
     (

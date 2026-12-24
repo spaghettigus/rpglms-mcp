@@ -61,6 +61,7 @@ async def test_a_yes_writes_the_draft_that_passed(tmp_path: Path) -> None:
     ]
     kept = record_of(tmp_path)
     assert (kept["stop"], kept["passed"], kept["calls"]) == ("approved", True, 6)
+    assert kept["told"] == []
     assert kept["spent"] == pytest.approx(ended.spent) and ended.spent > 0
     assert [tool["note"] for step in kept["steps"][1:] for tool in step.get("tools", [])] == [
         "11 lines",
@@ -118,7 +119,8 @@ async def test_a_call_to_claude_that_fails_ends_it(tmp_path: Path) -> None:
         raise ClaudeFailed("Claude couldn't be reached.")
 
     ended = await go(tmp_path, fails)
-    assert (ended.stop, ended.why) == (Stop.MODEL_ERROR, "Claude couldn't be reached.")
+    assert ended.stop is Stop.MODEL_ERROR and ended.why.startswith("Claude couldn't be reached.")
+    assert "may have cost nothing" in ended.why
     assert ended.spent > 0, "a call that died is counted at the most it could have cost"
 
 
@@ -229,6 +231,7 @@ async def test_done_with_a_draft_that_didnt_pass_never_reaches_a_person(
 async def test_told_once_it_can_still_finish(tmp_path: Path) -> None:
     claude = Scripted(*NEVER_CHECKED, says(), uses(("check_draft", {})), says())
     assert (await go(tmp_path, claude, Person(Yes()))).stop is Stop.APPROVED
+    assert record_of(tmp_path)["told"] == ["The draft was never checked. Run check_draft."]
 
 
 async def test_a_pass_is_for_the_text_it_was_given_and_no_other(tmp_path: Path) -> None:

@@ -36,7 +36,7 @@ study: install
 demo-agent: install
     uv run python -m agent --play
 
-# Have the agent draft a unit: just agent "a unit on ratios for grade 6". It calls Claude and costs money.
+# Have the agent draft a unit: just agent "a unit on inequalities for Algebra 1". It calls Claude and costs money.
 [positional-arguments]
 agent *args: install
     uv run python -m agent "$@"

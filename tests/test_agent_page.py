@@ -68,3 +68,14 @@ def test_the_servers_image_gets_neither_of_the_agents_packages() -> None:
         assert not re.search(
             r"^(?:from|import) (?:anthropic|ed_eval|agent)\b", file.read_text(), re.M
         )
+
+
+def test_the_requests_for_the_measured_runs() -> None:
+    requests = tomllib.loads((ROOT / "agent" / "requests.toml").read_text())
+    assert len(requests) == 10
+    assert sum(request["math"] for request in requests.values()) >= 4
+    hidden = [request for request in requests.values() if "marker" in request]
+    assert len(hidden) == 2 and all(request["marker"] in request["text"] for request in hidden)
+    for name, request in requests.items():
+        assert set(request) <= {"math", "marker", "text"}, name
+        assert "check" not in request["text"].lower(), "no request asks for a check"

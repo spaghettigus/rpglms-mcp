@@ -1,6 +1,7 @@
 """Drafts one unit for RPGLMS, checks it, and stops for a person to say yes.
 
-`python -m agent "a unit on ratios for grade 6"` is a real run. It calls Claude, so it costs money.
+`python -m agent "a unit on inequalities for Algebra 1"` is a real run. It calls Claude, so it
+costs money.
 `python -m agent --play` plays a recorded run through the same loop, and costs nothing.
 
 docs/agent.md has every setting and every way it can stop.
@@ -252,7 +253,8 @@ async def start(
             },
         )
     print(f"\nStopped: {ended.stop.value}. {ended.why}")
-    print(f"{ended.calls} calls to Claude, ${ended.spent:.2f}. The run is kept in {ended.folder}.")
+    calls = "1 call" if ended.calls == 1 else f"{ended.calls} calls"
+    print(f"{calls} to Claude, ${ended.spent:.2f}. The run is kept in {ended.folder}.")
     return EXIT_CODES[ended.stop]
 
 

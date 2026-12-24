@@ -129,7 +129,7 @@ async def go(
     person: Any = never_asked,
     *,
     server: Server | None = None,
-    request: str = "A unit on one-step equations for grade 7.",
+    request: str = "A unit on one-step equations for Algebra 1.",
     **settings: Any,
 ) -> Outcome:
     """One run in `folder`, which is where its `runs` and its `unit.md` would go."""

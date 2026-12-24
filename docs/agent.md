@@ -39,7 +39,7 @@ A run stops before it can spend more than $1.00, unless you change that.
 
 ```sh
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
-mise exec -- just agent "A unit on ratios and unit rates for grade 6, with a quiz at the end"
+mise exec -- just agent "A unit on linear inequalities for Algebra 1, with a quiz at the end"
 ```
 
 To build the unit from your own notes, add `--notes notes.txt`. Leave students' names out of them.

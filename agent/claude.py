@@ -7,6 +7,7 @@ stand in for Claude with a list of replies, and a recording can stand in with a 
 from collections.abc import Callable
 from typing import Any, cast
 
+import httpx2
 from ed_eval.harness import JsonObject
 
 # The same shape as `ed_eval.harness.Model`, so its recorder can wrap one.
@@ -73,6 +74,8 @@ def ask_claude() -> Ask:
             raise ClaudeFailed("Claude couldn't be reached.") from None
         except anthropic.AnthropicError as error:  # No sign-in at all is one of these.
             raise ClaudeFailed(str(error)) from None
+        except httpx2.HTTPError as error:  # A reply that broke off partway.
+            raise ClaudeFailed(f"Claude's reply broke off ({type(error).__name__}).") from None
         return cast(JsonObject, reply.to_dict(mode="json"))
 
     return ask
