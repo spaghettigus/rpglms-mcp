@@ -4,13 +4,13 @@
 # that added this file is the proof. No request names a real person or a student.
 #
 # What is run
-#   Each request three times, so 30 runs. They use the agent's own settings as they are in the code
+#   Each request once, so 10 runs. They use the agent's own settings as they are in the code
 #   at the time: its model, its effort, its limit on calls and its cap on cost. The RPGLMS behind
 #   the server is the real import check, on my computer, and not the stand-in. Nobody signs in, so
 #   there are no courses. Nobody is at the keyboard, so a run that finishes ends as `waiting`.
 #
 #   The set is run once, and what comes out is published. No run is done again, whatever stopped
-#   it. If the rig that serves the import check breaks, I say so, fix it, and run all 30 again as a
+#   it. If the rig that serves the import check breaks, I say so, fix it, and run all 10 again as a
 #   new set. If the agent changes afterward, any new runs are a new set, and the two aren't mixed.
 #
 # What is scored, for each run
@@ -18,7 +18,7 @@
 #   imports    Only for a run that ended as `waiting`. The draft that passed is put through RPGLMS's
 #              real import, into a test database. Yes or no.
 #   failed     The run didn't end as `waiting`, or its draft didn't import. The main number is how
-#              many of the 30 failed.
+#              many of the 10 failed.
 #   told       Whether the model said it was done with a draft that hadn't passed, so the agent had
 #              to tell it.
 #   wasted     Tool calls that did nothing useful, of three kinds: a check of a draft that hadn't

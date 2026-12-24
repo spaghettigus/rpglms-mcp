@@ -1,6 +1,6 @@
 default: verify
 
-# Format, lint, strict types, tests, and both demos. CI runs this, then builds the image.
+# Format, lint, strict types, tests, both demos and a recorded run of the agent. CI runs this, then builds the image.
 verify: install
     uv run ruff format --check .
     uv run ruff check .
@@ -8,6 +8,7 @@ verify: install
     uv run pytest -q
     uv run python -m demo > /dev/null
     uv run python -m demo signin > /dev/null
+    uv run python -m agent --play --runs "$(mktemp -d)" < /dev/null > /dev/null || test $? -eq 11
 
 install:
     uv sync --quiet --locked --group agent

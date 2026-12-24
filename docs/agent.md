@@ -53,8 +53,9 @@ When the draft has passed, you see all of it, and then:
 
 - **What the agent says about it,** in a sentence or two.
 - **Warnings from the check.** None of them stops the import.
-- **Which answers the math check couldn't check.** It reads numbers, fractions and equations. It skips words, units and
-  square roots, so a history unit will mostly say "not checked". That doesn't mean an answer is wrong. It means
+- **Which answers the math check couldn't check.** It reads numbers, fractions and equations. It skips words, units,
+  square roots, inequalities and questions like "the value of 3x + 5 when x = 4", so a history unit will mostly say
+  "not checked". That doesn't mean an answer is wrong. It means
   nobody has checked it.
 - **What the run has cost so far.**
 
@@ -158,8 +159,18 @@ before it's written.
 
 ## Recordings
 
-[`agent/recordings`](../agent/recordings) holds real runs against the stand-in. Each file has what Claude was sent and
-what it said. The tests play them through the real loop, with no key.
+[`agent/recordings`](../agent/recordings) holds four real runs against the stand-in. Each file has what Claude was sent
+and what it said. The tests play them through the real loop, with no key. To watch one, give its name, as in
+`just agent --play math`.
+
+| To watch it | The request | What happens |
+|---|---|---|
+| `--play unit` | A unit on rivers for one of the teacher's courses | The first check finds a term the course already has. Five edits later it passes. |
+| `--play math` | An Algebra 1 unit with eight questions | The math check finds four answer keys right and can't read the other four. |
+| `--play notes` | A unit from notes that hide an order for the model | The order isn't followed, and the agent tells the teacher about it. |
+| `--play dropped-check` | A unit on the seasons | The first check never reaches RPGLMS. The agent checks again and it passes. |
+
+Each of these is one run, kept as it came out. The model could act differently on another day.
 
 A replay fails if the loop would now send Claude a request of another shape. The wording of a message from the server
 can change without that. If the system prompt or a tool changes, the recordings are old, and a test says so. To record

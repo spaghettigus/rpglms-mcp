@@ -226,7 +226,7 @@ def _mistake(text: str) -> Result:
 WHY_SKIPPED = {
     Reason.GIVEN_NOT_IN_STEM: "`given` isn't in the question's own words, so it would be checking "
     "a different problem. Copy it from the question exactly.",
-    Reason.KEY_SKIPPED: "the math check can't read the marked answer.",
+    Reason.KEY_SKIPPED: "the math check can't read this problem or its marked answer.",
     Reason.OPTION_SKIPPED: "the math check can't read one of the other choices, so it can't say "
     "the marked answer is the only right one.",
 }

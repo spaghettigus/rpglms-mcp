@@ -101,7 +101,7 @@ def screen(review: Review) -> str:
 NOT_SENT = "The agent didn't send it to the math check"
 NOT_READ = {
     Reason.GIVEN_NOT_IN_STEM: "It was checked against something that isn't in the question's words",
-    Reason.KEY_SKIPPED: "The math check can't read the marked answer",
+    Reason.KEY_SKIPPED: "The math check can't read the problem or its marked answer",
     Reason.OPTION_SKIPPED: "The math check can't read one of the other choices",
 }
 
@@ -120,7 +120,12 @@ def _math(answers: tuple[Answer, ...]) -> list[str]:
         elif answer.math.status is ClaimStatus.SKIPPED and answer.math.reason is not None:
             reason = NOT_READ.get(answer.math.reason, answer.math.reason.value)
             why.setdefault(reason, []).append(answer.line)
-    lines = [f"The math check found {right} of {len(answers)} answer keys right. The others:"]
+    count = len(answers)
+    lines = [
+        f"The math check found {right} of {count} answer keys right. It didn't check the rest:"
+        if right
+        else f"The math check didn't check any of the {count} answer keys:"
+    ]
     for reason, where in why.items():
         on = "line" if len(where) == 1 else "lines"
         lines.append(f"  - {reason}: {on} {', '.join(map(str, where))}")
@@ -267,7 +272,13 @@ async def start(
         )
     print(f"\nStopped: {ended.stop.value}. {ended.why}")
     calls = "1 call" if ended.calls == 1 else f"{ended.calls} calls"
-    print(f"{calls} to Claude, ${ended.spent:.2f}. The run is kept in {ended.folder}.")
+    if args.play is None:
+        print(f"{calls} to Claude, ${ended.spent:.2f}. The run is kept in {ended.folder}.")
+    else:
+        print(
+            f"The recorded run made {calls} to Claude and cost ${ended.spent:.2f}. Playing it "
+            f"cost nothing. What it made is kept in {ended.folder}."
+        )
     return EXIT_CODES[ended.stop]
 
 
