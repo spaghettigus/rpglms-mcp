@@ -133,7 +133,7 @@ async def serve() -> None:
             port=int(os.environ.get("PORT", "8000")),
             access_log=False,
             log_config=None,  # Its lines go through set_up_logs too.
-            limit_concurrency=MAX_CALLERS,
+            limit_concurrency=MAX_CALLERS + 1,  # It refuses the one that reaches this number.
         )
         await uvicorn.Server(config).serve()
 

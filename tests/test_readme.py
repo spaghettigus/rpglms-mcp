@@ -46,6 +46,7 @@ def test_which_assistants_can_connect() -> None:
     }
     assert "for Claude, Claude Code, ChatGPT and Visual Studio Code" in SECURITY
     assert "I keep a list of four" in README
+    assert "Claude, Claude Code, ChatGPT and Visual Studio Code" in SETUP
 
 
 def test_every_setting_is_explained() -> None:
@@ -60,6 +61,12 @@ def test_the_limits_on_the_setup_page() -> None:
     assert f"| Calls to RPGLMS a minute | {CALLS_A_MINUTE} |" in SETUP
     assert f"| Calls to RPGLMS at once | {LIMITS.max_connections} |" in SETUP
     assert f"| Connections | {MAX_CALLERS} |" in SETUP
+    a_minute, at_once = (
+        f"more than {REQUESTS_A_MINUTE} in a minute",
+        f"more than {REQUESTS_AT_ONCE} at once",
+    )
+    assert f"{a_minute}, or {at_once}" in SETUP
+    assert f"All {MAX_CALLERS} connections are taken" in SETUP
     assert f"| Length of a draft | {MAX_DRAFT_CHARS:,} characters |" in SETUP
 
 
@@ -83,6 +90,7 @@ def test_the_messages_it_explains_are_ones_the_server_gives() -> None:
         "RPGLMS is busy",
         "Too many drafts are being checked right now",
         "RPGLMS couldn't be reached",
+        "RPGLMS couldn't answer (status ",
     ):
         assert message in SETUP
         assert message in said

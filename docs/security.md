@@ -1,5 +1,7 @@
 # What an attacker can try
 
+It isn't hosted yet, so nobody has tried these on a live server.
+
 The sign-in's rows are what the attacks in [`spec/signin`](../spec/signin) try. The others are tested in
 [`tests`](../tests). `just attack` runs the attacks against the demo's stand-in for RPGLMS. [The main
 page](../README.md#security) lists what's still open.
@@ -21,8 +23,8 @@ page](../README.md#security) lists what's still open.
 
 ## Aim the attacks at a server of your own
 
-They can also run against a live copy of this server. You need two accounts that may connect, and a small program for each
-that says yes on the sign-in page:
+They can also run against a copy you host, at an `https://` address. First write two small programs, one for each of two
+accounts that may connect. Each one says yes on the sign-in page. Then put your own address and programs in this:
 
 ```sh
 SIGNIN_ADDRESS=https://mcp.example.com/mcp \
@@ -30,7 +32,7 @@ SIGNIN_APPROVE=./approve SIGNIN_APPROVE_OTHER=./approve-as-somebody-else \
 just attack
 ```
 
-[`spec/signin/target.py`](../spec/signin/target.py) says what each program gets and prints. Some attacks need a key, a click
+It takes a few minutes. [`spec/signin/target.py`](../spec/signin/target.py) says what each program gets and prints. Some attacks need a key, a click
 or a clock that only the stand-in gives them, and those skip. Only aim them at a server that's yours.
 
 ## Report a problem

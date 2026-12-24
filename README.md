@@ -22,8 +22,8 @@ Dillon Augustus Simmons, Ed.D.
 
 ## Try it
 
-You need git and [mise](https://mise.jdx.dev). There's no account and no key, because the demo talks to a small stand-in
-for RPGLMS.
+If you teach, there's nothing to connect to yet. If you're at home in a terminal, you need git and
+[mise](https://mise.jdx.dev). There's no account and no key, because the demo talks to a small stand-in for RPGLMS.
 
 ```sh
 git clone https://github.com/spaghettigus/rpglms-mcp && cd rpglms-mcp

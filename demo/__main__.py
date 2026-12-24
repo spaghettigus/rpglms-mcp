@@ -13,7 +13,7 @@ import socket
 import sys
 from base64 import urlsafe_b64decode
 from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from typing import Any
 from urllib.parse import parse_qsl, urlsplit
 
@@ -189,4 +189,5 @@ async def serve() -> None:
 if __name__ == "__main__":
     logging.disable()
     asked_for = "".join(sys.argv[1:2])
-    asyncio.run({"": walk_through, "signin": sign_in, "serve": serve}[asked_for]())
+    with suppress(KeyboardInterrupt):  # Ctrl-C is how `serve` ends.
+        asyncio.run({"": walk_through, "signin": sign_in, "serve": serve}[asked_for]())
