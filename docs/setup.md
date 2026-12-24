@@ -36,11 +36,11 @@ None of them needs an account or a key, or calls an AI model.
 
 ## Connect a real assistant
 
-Leave `just demo-serve` running. It uses ports 8000 and 8001. Four assistants are on [the
-list](../spec/signin/clients.json) of who may sign in: Claude, Claude Code, ChatGPT and Visual Studio Code. Claude's web
-app and ChatGPT call a server from their own computers, so they can't reach one on yours.
+Run `just demo-serve`, and keep that terminal open for as long as you use it. It takes ports 8000 and 8001. Four
+assistants are on [the list](../spec/signin/clients.json) of who may sign in: Claude, Claude Code, ChatGPT and Visual
+Studio Code. Claude's web app and ChatGPT call a server from their own computers, so they can't reach one on yours.
 
-In another terminal, for Claude Code:
+In a second terminal, for Claude Code:
 
 ```sh
 claude mcp add --transport http rpglms http://127.0.0.1:8000/mcp
@@ -172,6 +172,7 @@ itself. It finds the way from `/.well-known/oauth-authorization-server` at `ISSU
 
 | You see | Why | What to do |
 |---|---|---|
+| `ECONNREFUSED` or `Unable to connect` | Nothing is running at that address | Start `just demo-serve`, and leave its terminal open |
 | 401, and the assistant asks you to sign in | You haven't signed in, or the sign-in ended | Sign in again |
 | `RPGLMS doesn't know this assistant` | Only the four on the list can sign in | Use one of those |
 | 401 again right after you signed in | `ADDRESS` or `ISSUER` doesn't match the tokens | Compare them letter for letter with what the assistant uses |
