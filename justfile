@@ -4,13 +4,13 @@ default: verify
 verify: install
     uv run ruff format --check .
     uv run ruff check .
-    uv run mypy --strict src demo spec study tests
+    uv run mypy --strict src demo spec study agent tests
     uv run pytest -q
     uv run python -m demo > /dev/null
     uv run python -m demo signin > /dev/null
 
 install:
-    uv sync --quiet --locked
+    uv sync --quiet --locked --group agent
 
 # Watch an assistant get the format, fail a check, fix the draft and pass. No account or key needed.
 demo: install
