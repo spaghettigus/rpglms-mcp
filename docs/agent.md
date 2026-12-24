@@ -1,11 +1,13 @@
 # The agent
 
-A teacher asks for a unit. The agent signs in, gets the format, writes a draft, runs RPGLMS's import check on it, fixes
-what the check found, checks the math in the answer key, and stops for a person to say yes. A yes writes one file.
+A teacher asks for a unit. The agent signs in, gets the format, writes a draft and runs the import check on it. It
+fixes what the check found and checks the math in the answer key. Then it stops for a person to say yes. A yes writes
+the unit to a file.
 
-**It only works with the stand-in.** The agent signs in as the demo's own assistant, and the stand-in is the only thing
-that lists it. RPGLMS's sign-in isn't live, and its [real list](../spec/signin/clients.json) doesn't have the agent on it.
-So the courses are made up, and the check knows a handful of the rules.
+**For now, you can only run it with the stand-in.** The agent signs in as the demo's own assistant, and the stand-in is
+the only thing that lists it. RPGLMS's sign-in isn't live, and its [real list](../spec/signin/clients.json) doesn't have
+the agent on it. So the courses are made up, and the check knows a handful of the rules. A draft that passes it may
+still be refused by RPGLMS. [The measured runs](#how-often-it-failed) used RPGLMS's real check, on my computer.
 
 - [Watch a recorded run](#watch-a-recorded-run)
 - [Run it for real](#run-it-for-real)
@@ -36,14 +38,15 @@ say yes, the draft goes into the `runs` folder.
 ## Run it for real
 
 This calls Claude, so you need a [Claude API account](https://platform.claude.com) with credits, and it costs money.
-A run stops before it can spend more than $1.00, unless you change that.
+A run stops before it can spend more than $1.00, unless you change that. The check is still the stand-in's.
 
 ```sh
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
 mise exec -- just agent "A unit on linear inequalities for Algebra 1, with a quiz at the end"
 ```
 
-To build the unit from your own notes, add `--notes notes.txt`. Leave students' names out of them.
+To build the unit from your own notes, add `--notes notes.txt`. Leave students' names out of them. A yes writes
+`unit.md`. Move it before the next run or give `--out`, because the agent won't write over a file.
 
 It uses Claude Opus 5.6, which your account can only use if it keeps data for 30 days. If yours keeps none, add
 `--model claude-opus-5-5`.
@@ -56,8 +59,8 @@ When the draft has passed, you see all of it, and then:
 - **Warnings from the check.** None of them stops the import.
 - **Which answers the math check couldn't check.** It reads numbers, fractions and equations. It skips words, units,
   square roots, inequalities and questions like "the value of 3x + 5 when x = 4", so a history unit will mostly say
-  "not checked". That doesn't mean an answer is wrong. It means
-  nobody has checked it.
+  "not checked". An answer on that list may well be right. Nobody
+  has checked it.
 - **What the run has cost so far.**
 
 Then you type one of three things:
@@ -97,8 +100,8 @@ The last lines say which one it was and why. The exit code says it to a script.
 | It says | Exit code | What happened |
 |---|--:|---|
 | `approved` | 0 | You said yes, and the draft is at `--out` |
-| `declined` | 10 | You said no. Nothing was written |
-| `waiting` | 11 | The draft passed, and nobody was at the keyboard to say yes. Nothing was written |
+| `declined` | 10 | You said no. Nothing was written to `--out` |
+| `waiting` | 11 | The draft passed, and nobody was at the keyboard to say yes. Nothing was written to `--out` |
 | `unfinished` | 12 | The model said it was done twice, with a draft that hadn't passed. You weren't asked |
 | `step_limit` | 13 | It used all its calls to Claude |
 | `cost_limit` | 14 | The next call could have gone past the cap |
@@ -108,7 +111,9 @@ The last lines say which one it was and why. The exit code says it to a script.
 | `model_error` | 18 | A call to Claude failed, or it stopped for a reason the agent doesn't know |
 
 Exit code 2 means it never started: a file was already at `--out`, the model has no price, or there was no sign-in for
-Claude. Every run that did start keeps its draft and a `run.json` in its own folder under `runs`, however it stopped.
+Claude that can use the model. The agent finds that out with a free call, before the run starts. Ctrl-C ends a run
+with exit code 130. Every run that did start keeps its draft and a `run.json` in its own folder under `runs`, however
+it stopped.
 
 ## What the model can do
 
@@ -138,18 +143,19 @@ The model picks what to do next. These are held by code, and each has a test tha
   why you're shown the ones that weren't checked.
 - **The cost.** Before each call, the agent adds what it has spent to the most the next call could cost. If that
   passes the cap, the call isn't made. To do it without asking Claude, it counts one token for each byte it sends, which
-  is two to three times too many. So a run can stop with money left, and can't go over.
+  is two to three times too many. So a run can stop with money left. A call that fails is never tried again, and it's
+  counted at the most it could have cost.
 - **Tools run only when Claude stopped to use one.** A reply that was cut off or refused runs nothing.
 - **Who says yes.** Only a person at the keyboard, and only about text that passed.
 
-The loop is plain Python on Anthropic's Messages API, with no framework and without the SDK's tool runner. It's written
-out because the loop is the part worth reading. `just break-agent` takes each rule out in turn and shows the test that
+The loop is plain Python that calls Claude's API itself. It uses no agent framework and no ready-made loop. It's
+written out because the loop is the part worth reading. `just break-agent` takes each rule out in turn and shows the test that
 fails.
 
 ## How often it failed
 
 I wrote [ten requests and a scoring rule](../agent/requests.toml) and
-[merged them](https://github.com/spaghettigus/rpglms-mcp/pull/2) before any run. Then I ran each request once, with
+[merged them](https://github.com/spaghettigus/rpglms-mcp/pull/2) before any of the ten ran. Then I ran each request once, with
 Claude Opus 5.6 at medium effort and nobody at the keyboard. For these runs I pointed the agent at RPGLMS's real import
 check on my computer, with `RPGLMS_URL` and `RPGLMS_KEY`. A run failed if it didn't end with a draft waiting for a yes,
 or if that draft didn't go through RPGLMS's real import.
@@ -196,7 +202,10 @@ That's ten runs of one model, on requests I made up. Each ran once, so I can't s
 to the next. No teacher took part, and nobody scored whether the lessons are any good. Before these I ran the agent
 once on another request, to learn what a run costs. That draft imported too, and it isn't counted.
 
-`just agent-results` prints the table from [the counts](../agent/results.json).
+`just agent-results` prints the table from [the counts](../agent/results.json). Only the counts are in this repo. The
+drafts and each run's record stay on my computer, because they hold RPGLMS's real format. After the runs I changed
+two things that the model never sees: the agent now checks the sign-in before it starts, and it no longer tries a
+failed call again.
 
 ## What goes where
 

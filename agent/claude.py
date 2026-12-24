@@ -44,13 +44,37 @@ def build_request(
     }
 
 
-def ask_claude() -> Ask:
+NO_SIGN_IN = "There's no sign-in for Claude. Run `ant auth login`, or set ANTHROPIC_API_KEY."
+
+
+def ask_claude(model: str) -> Ask:
     """Finds a sign-in the way the `anthropic` package does: a key in the environment, or the
     profile from `ant auth login`. Nothing here falls back to another model when one refuses,
-    because a fallback bills at its own price and the cap is worked out for one."""
+    because a fallback bills at its own price and the cap is worked out for one.
+
+    It looks the model up before it gives anything back. That call is free, and it fails here
+    when there's no sign-in or the account can't use the model, before a run has started."""
     import anthropic
 
-    client = anthropic.Anthropic()
+    # The package would try a failed call again by itself. Each try could be billed, and the cap
+    # counts one, so it doesn't get to.
+    client = anthropic.Anthropic(max_retries=0)
+    try:
+        client.models.retrieve(model)
+    except TypeError:  # What the package raises when it finds no sign-in at all.
+        raise ClaudeFailed(NO_SIGN_IN) from None
+    except anthropic.AuthenticationError:
+        raise ClaudeFailed(
+            "Claude didn't accept the sign-in. Run `ant auth login`, or set ANTHROPIC_API_KEY."
+        ) from None
+    except anthropic.APIStatusError as error:
+        raise ClaudeFailed(
+            f"This sign-in can't use {model} (status {error.status_code}): {error.message}"
+        ) from None
+    except anthropic.APIConnectionError:
+        raise ClaudeFailed("Claude couldn't be reached.") from None
+    except anthropic.AnthropicError as error:
+        raise ClaudeFailed(str(error)) from None
 
     def ask(request: JsonObject) -> JsonObject:
         try:
@@ -72,7 +96,7 @@ def ask_claude() -> Ask:
             ) from None
         except anthropic.APIConnectionError:
             raise ClaudeFailed("Claude couldn't be reached.") from None
-        except anthropic.AnthropicError as error:  # No sign-in at all is one of these.
+        except anthropic.AnthropicError as error:
             raise ClaudeFailed(str(error)) from None
         except httpx2.HTTPError as error:  # A reply that broke off partway.
             raise ClaudeFailed(f"Claude's reply broke off ({type(error).__name__}).") from None

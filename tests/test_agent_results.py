@@ -76,7 +76,8 @@ def test_the_math_check() -> None:
     found = sum(run["keys_right"] for run in math)
     assert f"In the {len(math)} math units it found {found} of" in PAGE
     assert f"of {sum(run['questions'] for run in math)} right." in PAGE
-    assert f"found {right} of {questions} answer keys right and never checked the rest" in README
+    assert f"found {right} of {questions} answer keys right and none wrong" in README
+    assert f"never checked the other {questions - right}, so" in README
     assert f"{total('other_questions')} questions of other kinds" in PAGE
     assert f"had those {total('other_questions')} other kinds in it" in PAGE
 

@@ -76,17 +76,23 @@ def arguments() -> argparse.ArgumentParser:
     return parser
 
 
-def screen(review: Review) -> str:
+def screen(review: Review, *, standin: bool = True) -> str:
     """Everything the person is shown before they answer."""
     for_course = f' for your course "{review.course}"' if review.course else ""
+    passed = (
+        f"This exact text passed the stand-in's check{for_course}. The stand-in knows a handful "
+        "of RPGLMS's rules, so RPGLMS itself may still refuse it."
+        if standin
+        else f"This exact text passed RPGLMS's import check{for_course}."
+    )
     lines = [
         "",
         f"──── The draft ({len(review.draft.splitlines())} lines) " + "─" * 40,
         review.draft.rstrip("\n"),
         "─" * 70,
         "",
-        f"This exact text passed RPGLMS's import check{for_course}. The check reads the format. "
-        "It can't tell whether the content is right, so read it before you say yes.",
+        f"{passed} The check reads the format. It can't tell whether the content is right, so "
+        "read it before you say yes.",
     ]
     if review.said:
         lines += ["", f"The agent says: {review.said}"]
@@ -129,7 +135,7 @@ def _math(answers: tuple[Answer, ...]) -> list[str]:
     for reason, where in why.items():
         on = "line" if len(where) == 1 else "lines"
         lines.append(f"  - {reason}: {on} {', '.join(map(str, where))}")
-    return [*lines, "An answer that wasn't checked isn't wrong. It means nobody has checked it."]
+    return [*lines, "An answer in this list may well be right. Nobody has checked it."]
 
 
 def answer_from(typed: str) -> Yes | No | Note | None:
@@ -146,12 +152,14 @@ def answer_from(typed: str) -> Yes | No | Note | None:
             return Note(said)
 
 
-def at_the_terminal(read: Callable[[str], str] | None, *, takes_notes: bool = True) -> Person:
+def at_the_terminal(
+    read: Callable[[str], str] | None, *, takes_notes: bool = True, standin: bool = True
+) -> Person:
     """`read` is None when nobody can type. Then the answer is None too, and the run waits.
     There's no setting that says yes for you."""
 
     async def person(review: Review) -> Yes | No | Note | None:
-        print(screen(review))
+        print(screen(review, standin=standin))
         if not takes_notes:
             print("That cost is the recorded run's. Playing it back costs nothing.")
         while read is not None:
@@ -230,7 +238,7 @@ async def start(
         return USAGE_ERROR
     try:
         Budget(settings.model, settings.max_cost)
-        ask = ask or ask_claude()
+        ask = ask or ask_claude(settings.model)
     except (UnknownModel, ClaudeFailed) as error:
         print(error)
         return USAGE_ERROR
@@ -248,7 +256,9 @@ async def start(
             request,
             ask=tape or ask,
             server=Faulty(server, failing) if isinstance(failing, int) else server,
-            person=at_the_terminal(read, takes_notes=args.play is None),
+            person=at_the_terminal(
+                read, takes_notes=args.play is None, standin=not os.environ.get("RPGLMS_URL")
+            ),
             out=out,
             runs=runs,
             settings=settings,

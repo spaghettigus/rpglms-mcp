@@ -122,18 +122,18 @@ reach for them less. No teacher took part, and it says nothing about whether the
 ## An agent that uses it
 
 An assistant can skip the check. [The agent](docs/agent.md) is a small program that can't. A teacher asks for a unit.
-The agent gets the format, writes a draft, runs the import check, fixes what came back, checks the math in the answer
-key, and stops for a person to say yes. Only a yes writes a file.
+The agent gets the format, writes a draft and runs the import check. It fixes what came back and checks the math in
+the answer key. Then it stops for a person to say yes. Only a yes writes the unit to the file the teacher asked for.
 
 **Code decides when a draft is done.** When the model says it's finished, code looks at whether this exact text passed
 its last check. A person is only asked about text that passed. Code also holds the cost. Before each call it adds up
 the most that call could cost, and the call isn't made if that would pass the cap.
 
 `just demo-agent` plays a real run that I recorded, with no key. Claude's replies come from a file. The sign-in, the
-server, the check and the limits all run as you watch.
+server, the check and the limits all run as you watch. The check in it is the stand-in's.
 
 I ran it once on each of [ten new requests](agent/requests.toml), against RPGLMS's real import check on my computer.
-The requests and the scoring rule were merged before any run.
+The requests and the scoring rule were merged before any of the ten ran.
 
 | Ten runs, with Claude Opus 5.6 | |
 |---|--:|
@@ -144,7 +144,8 @@ The requests and the scoring rule were merged before any run.
 
 The one that failed wrote a draft longer than one reply can hold, and stopped with nothing to hand over. The other
 nine passed on their first check, so these runs never show the agent fixing a draft. The recorded runs do. The math
-check found 43 of 221 answer keys right and never checked the rest, so the teacher still reads the keys.
+check found 43 of 221 answer keys right and none wrong. It never checked the other 178, so the teacher still reads
+the keys.
 
 It's ten runs of one model, on requests I made up. [The table, and what each run
 cost](docs/agent.md#how-often-it-failed).

@@ -35,7 +35,7 @@ study: install
 
 # Watch the agent draft a unit, fix it and stop for your yes. It plays a recorded run, so it's free.
 demo-agent: install
-    uv run python -m agent --play
+    uv run python -m agent --play || { code=$?; test $code -eq 10 || test $code -eq 11; }
 
 # Print the table of the agent's measured runs from agent/results.json.
 agent-results: install

@@ -1,10 +1,12 @@
 """The agent from the command line: the sign-in, the person's answer, and recordings."""
 
 import json
+import os
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+import anthropic
 import pytest
 from ed_eval.math_verify import ClaimStatus, Reason
 
@@ -12,6 +14,7 @@ import agent.__main__ as cli
 import agent.recordings as recordings
 from agent import tools
 from agent.__main__ import answer_from, screen, start
+from agent.claude import NO_SIGN_IN, ask_claude
 from agent.loop import EXIT_CODES, SYSTEM, No, Note, Review, Stop, Yes
 from agent.tools import Draft, Math
 from demo import standin
@@ -52,7 +55,7 @@ async def test_a_whole_run_with_the_sign_in_and_nobody_to_say_yes(
     assert code == EXIT_CODES[Stop.WAITING] and claude.left == 0
     printed = capsys.readouterr().out
     assert "Signing in to the stand-in for RPGLMS as Sam Rivera, a made-up teacher." in printed
-    assert 'passed RPGLMS\'s import check for your course "Rivers and Deltas"' in printed
+    assert 'passed the stand-in\'s check for your course "Rivers and Deltas"' in printed
     assert "The math check found all 1 answer keys right." in printed
     assert "Stopped: waiting." in printed and "6 calls to Claude, $" in printed
     assert not (tmp_path / "unit.md").exists()
@@ -119,6 +122,60 @@ async def test_a_model_with_no_price_stops_it_before_it_spends(
     code = await start([REQUEST, "--model", "claude-next", *places(tmp_path)], ask=Scripted())
     assert code == cli.USAGE_ERROR
     assert "no prices here for claude-next" in capsys.readouterr().out
+
+
+@pytest.fixture
+def no_sign_in(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A computer where nobody has signed in to Claude. A dead address stands in for Claude."""
+    for name in list(os.environ):
+        if name.startswith(("ANTHROPIC_", "CLAUDE_")):
+            monkeypatch.delenv(name)
+    monkeypatch.setenv("HOME", str(tmp_path / "home"))
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "home" / ".config"))
+    monkeypatch.setenv("ANTHROPIC_BASE_URL", "http://127.0.0.1:9")
+
+
+async def test_no_sign_in_for_claude_stops_it_before_it_starts(
+    tmp_path: Path, no_sign_in: None, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert await start([REQUEST, *places(tmp_path)]) == cli.USAGE_ERROR
+    assert NO_SIGN_IN in capsys.readouterr().out
+    assert not (tmp_path / "runs").exists()
+
+
+async def test_claude_out_of_reach_stops_it_before_it_starts(
+    tmp_path: Path, no_sign_in: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "not-a-real-key")
+    assert await start([REQUEST, *places(tmp_path)]) == cli.USAGE_ERROR
+    assert not (tmp_path / "runs").exists()
+
+
+def test_a_failed_call_is_never_tried_again(monkeypatch: pytest.MonkeyPatch) -> None:
+    made: list[dict[str, Any]] = []
+    looked_up: list[str] = []
+
+    class Client:
+        def __init__(self, **settings: Any) -> None:
+            made.append(settings)
+            self.models = self
+
+        def retrieve(self, model: str) -> None:
+            looked_up.append(model)
+
+    monkeypatch.setattr(anthropic, "Anthropic", Client)
+    ask_claude("claude-opus-5-6")
+    assert made == [{"max_retries": 0}] and looked_up == ["claude-opus-5-6"]
+
+
+def test_the_screen_says_which_check_the_draft_passed() -> None:
+    review = Review(GOOD, "", (), (), "Rivers and Deltas", 0.1, Path("unit.md"))
+    with_standin, with_rpglms = screen(review), screen(review, standin=False)
+    assert 'passed the stand-in\'s check for your course "Rivers and Deltas"' in with_standin
+    assert "RPGLMS itself may still refuse it" in with_standin
+    assert "passed RPGLMS's import check" not in with_standin
+    assert 'passed RPGLMS\'s import check for your course "Rivers and Deltas"' in with_rpglms
+    assert "stand-in" not in with_rpglms
 
 
 async def test_notes_from_a_file_go_in_the_request(tmp_path: Path) -> None:

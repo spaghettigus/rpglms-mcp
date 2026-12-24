@@ -34,7 +34,8 @@ PRICES = {
     "claude-sonnet-5-6": Price(input=2.00, cache_write=2.50, cache_read=0.10, output=10.00),
 }
 
-# The most output one call is given. A long unit and its thinking fit with room to spare.
+# The most output one call is given. Most units and their thinking fit. One of the ten measured
+# runs didn't, and stopped as `cut_off`.
 MOST_OUTPUT_TOKENS = 16_000
 
 # Below this the model can't finish a thought, so the run stops instead of paying for half of one.

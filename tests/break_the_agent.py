@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 LOOP, TOOLS, COST = "agent/loop.py", "agent/tools.py", "agent/cost.py"
+CLAUDE, MAIN = "agent/claude.py", "agent/__main__.py"
 
 # What breaks, the file, the line as it is, and the line without its rule.
 BREAKS = [
@@ -125,6 +126,24 @@ BREAKS = [
         "input_at_most = most_input_tokens(request) * self.price.cache_read / 1e6",
     ),
     (
+        "A run starts with no sign-in for Claude",
+        CLAUDE,
+        "        client.models.retrieve(model)\n",
+        "        pass\n",
+    ),
+    (
+        "A failed call is tried again",
+        CLAUDE,
+        "anthropic.Anthropic(max_retries=0)",
+        "anthropic.Anthropic()",
+    ),
+    (
+        "The screen says RPGLMS passed what the stand-in passed",
+        MAIN,
+        "        if standin\n",
+        "        if False\n",
+    ),
+    (
         "A model with no price runs",
         COST,
         "if model not in PRICES:\n            raise UnknownModel(model)",
@@ -139,14 +158,17 @@ TESTS = [
     "-x",
     "-p",
     "no:cacheprovider",
-    "tests/test_agent.py",
 ]
+# The tests that hold each file's rules. The command line's are slower, so they run only for it.
+HELD_BY = {CLAUDE: "tests/test_agent_cli.py", MAIN: "tests/test_agent_cli.py"}
 
 
-def failing_test(seconds: int = 120) -> str | None:
-    """The first test that fails, or None when they all pass."""
+def failing_test(*files: str, seconds: int = 120) -> str | None:
+    """The first test in `files` that fails, or None when they all pass."""
     try:
-        ran = subprocess.run(TESTS, cwd=ROOT, capture_output=True, text=True, timeout=seconds)
+        ran = subprocess.run(
+            [*TESTS, *files], cwd=ROOT, capture_output=True, text=True, timeout=seconds
+        )
     except subprocess.TimeoutExpired:
         return "a test that never finished"
     if ran.returncode == 0:
@@ -156,7 +178,7 @@ def failing_test(seconds: int = 120) -> str | None:
 
 
 def main() -> int:
-    if failing_test() is not None:
+    if failing_test("tests/test_agent.py", *set(HELD_BY.values())) is not None:
         print("The tests fail before anything is broken, so this can't say anything.")
         return 1
     green = 0
@@ -169,7 +191,7 @@ def main() -> int:
             continue
         path.write_text(whole.replace(rule, broken))
         try:
-            failed = failing_test()
+            failed = failing_test(HELD_BY.get(file, "tests/test_agent.py"))
         finally:
             path.write_text(whole)
         print(f"{'STILL GREEN' if failed is None else 'red'}  {what}: {failed or 'no test fails'}")
