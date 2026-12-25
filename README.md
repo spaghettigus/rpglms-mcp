@@ -13,6 +13,10 @@ I tested it with ten made-up requests on four AI models. With only the prompt te
 drafts would import. With this server, all 40 would. It also cut down on quizzes a student can guess: the right answer was
 usually the longest choice in 15 of the 20 units written from the prompt, and 3 of the 20 that came through the server.
 
+There's also [a small agent](#an-agent-that-uses-it) that does the whole job with the server. It drafts a unit, checks
+it, fixes it, and stops for a person's yes. I ran it on ten new requests against the real import check. 9 runs ended
+with a draft that would import, and 1 failed.
+
 Dillon Augustus Simmons, Ed.D.
 
 <picture>
@@ -45,17 +49,8 @@ next: Fix every error, then check the whole draft again.
 It fixes the line and checks again, and the draft passes.
 
 `just demo-signin` shows the part with an account. A made-up teacher signs in over real HTTP, the assistant checks a
-unit for one of their courses, and then the teacher signs it out:
-
-```
-> check_draft unit_guide c-rivers
-line 5: The course already has the term "Watershed". Remove it, or give it another name.
-
-6. The teacher signs the assistant out, and the courses are shut at once.
-
-> list_courses
-Error executing tool list_courses: This connection to RPGLMS has ended. The teacher can connect it again.
-```
+unit for one of their courses, and then the teacher signs it out. `just demo-agent` plays a recorded run of
+[the agent](#an-agent-that-uses-it), and asks you yes or no at the end.
 
 [**Setting it up**](docs/setup.md) covers the rest: connecting a real assistant, every setting, running it in a container,
 and what to do when something goes wrong.
@@ -124,6 +119,37 @@ reach for them less. No teacher took part, and it says nothing about whether the
 
 [How I ran it, each round, and what I changed along the way](study/README.md)
 
+## An agent that uses it
+
+An assistant can skip the check. [The agent](docs/agent.md) is a small program that can't. A teacher asks for a unit.
+The agent gets the format, writes a draft and runs the import check. It fixes what came back and checks the math in
+the answer key. Then it stops for a person to say yes. Only a yes writes the unit to the file the teacher asked for.
+
+**Code decides when a draft is done.** When the model says it's finished, code looks at whether this exact text passed
+its last check. A person is only asked about text that passed. Code also holds the cost. Before each call it adds up
+the most that call could cost, and the call isn't made if that would pass the cap.
+
+`just demo-agent` plays a real run that I recorded, with no key. Claude's replies come from a file. The sign-in, the
+server, the check and the limits all run as you watch. The check in it is the stand-in's.
+
+I ran it once on each of [ten new requests](agent/requests.toml), against RPGLMS's real import check on my computer.
+The requests and the scoring rule were merged before any of the ten ran.
+
+| Ten runs, with Claude Opus 5.6 | |
+|---|--:|
+| Ended with a draft waiting for a yes | 9 |
+| Of those, would import | 9 |
+| Of those, passed on the first check | 9 |
+| Failed | 1 |
+
+The one that failed wrote a draft longer than one reply can hold, and stopped with nothing to hand over. The other
+nine passed on their first check, so these runs never show the agent fixing a draft. The recorded runs do. The math
+check found 43 of 221 answer keys right and none wrong. It never checked the other 178, so the teacher still reads
+the keys.
+
+It's ten runs of one model, on requests I made up. [The table, and what each run
+cost](docs/agent.md#how-often-it-failed).
+
 ## How it's built
 
 **It's a validation loop.** The assistant writes a draft, RPGLMS checks it, and the assistant fixes what came back.
@@ -184,8 +210,8 @@ Some things are still open:
 - **Saving straight into RPGLMS.** It would save one paste, and it would skip the moment when the teacher reads the
   draft.
 - **Checking whether the content is right.** It can't, and every passing result says so.
-  [assessment-evals](https://github.com/spaghettigus/assessment-evals) checks the math in answer keys, and this server
-  doesn't use it yet.
+  [assessment-evals](https://github.com/spaghettigus/assessment-evals) checks the math in answer keys. The agent uses
+  it, and the server doesn't.
 
 Many teachers can't add a custom server at all. As of December 2026, Gemini doesn't allow one on a work or school
 account, and OpenAI lists them only for its Business, Enterprise, and Edu plans. Gemini isn't on my list of four either, so
@@ -194,6 +220,6 @@ nobody can connect it yet. I tested its two models from the command line.
 ## Work on it
 
 `just verify` runs everything CI does, except that CI also builds the image. `just study` prints the study's tables from
-[the recorded rounds](study/results.json).
+[the recorded rounds](study/results.json), and `just agent-results` prints the agent's.
 
 MIT licensed.

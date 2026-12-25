@@ -32,3 +32,8 @@ jobs:
             rpglms-mcp
           curl --fail --silent --show-error --retry 10 --retry-delay 1 --retry-all-errors \
             http://127.0.0.1:8000/health
+      # Only the agent calls Claude. The server's image has neither of the agent's packages.
+      - run: |
+          docker run --rm rpglms-mcp python -c "
+          from importlib.util import find_spec
+          assert find_spec('rpglms_mcp') and not find_spec('anthropic') and not find_spec('ed_eval')"

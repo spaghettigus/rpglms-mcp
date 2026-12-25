@@ -4,6 +4,9 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
+# What the agent keeps from each run: the draft and what it cost.
+runs/
+
 # Editors and OS
 .DS_Store
 .idea/

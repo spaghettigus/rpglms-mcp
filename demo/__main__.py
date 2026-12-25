@@ -12,7 +12,7 @@ import re
 import socket
 import sys
 from base64 import urlsafe_b64decode
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Sequence
 from contextlib import asynccontextmanager, suppress
 from typing import Any
 from urllib.parse import parse_qsl, urlsplit
@@ -25,7 +25,7 @@ from mcp.client.streamable_http import streamable_http_client
 from starlette.types import ASGIApp
 
 from demo.signin import DEMO_CLIENT
-from demo.standin import KEY, PEOPLE, build_standin
+from demo.standin import KEY, PEOPLE, Course, build_standin
 from rpglms_mcp.__main__ import build_app, open_rpglms
 from rpglms_mcp.rpglms import Rpglms
 from rpglms_mcp.server import build_server
@@ -93,12 +93,15 @@ async def listening(app: ASGIApp, place: socket.socket) -> AsyncIterator[None]:
 
 
 @asynccontextmanager
-async def both_servers(mcp_port: int, rpglms_port: int) -> AsyncIterator[tuple[str, str]]:
-    """RPGLMS's stand-in and the MCP server, each at its own address. Port 0 takes a free one."""
+async def both_servers(
+    mcp_port: int, rpglms_port: int, courses: dict[str, Sequence[Course]] | None = None
+) -> AsyncIterator[tuple[str, str]]:
+    """RPGLMS's stand-in and the MCP server, each at its own address. Port 0 takes a free one.
+    `courses` gives the made-up teachers other courses than the stand-in's own."""
     ours, theirs = (socket.create_server(("127.0.0.1", p)) for p in (mcp_port, rpglms_port))
     address = f"http://127.0.0.1:{ours.getsockname()[1]}/mcp"
     issuer = f"http://127.0.0.1:{theirs.getsockname()[1]}"
-    rpglms, _ = build_standin(issuer, address)
+    rpglms, _ = build_standin(issuer, address, courses)
     async with open_rpglms(issuer) as http:
         app = build_app(Rpglms(http, KEY), Keys(http), issuer=issuer, address=address)
         async with listening(rpglms, theirs), listening(app, ours):

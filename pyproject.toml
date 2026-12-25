@@ -25,6 +25,14 @@ dev = [
     "pytest>=8",
     "ruff>=0.6",
 ]
+# Only the agent uses these. The server's image installs neither.
+agent = [
+    "anthropic>=2.25,<3",
+    "ed-eval",
+]
+
+[tool.uv.sources]
+ed-eval = { git = "https://github.com/spaghettigus/assessment-evals", rev = "e760e4fd69c60fb198d0c85756de702e50e78f77", subdirectory = "python" }
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/rpglms_mcp"]

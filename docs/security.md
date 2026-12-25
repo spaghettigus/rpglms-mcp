@@ -21,6 +21,21 @@ page](../README.md#security) lists what's still open.
 | Call it from a web page | It's refused, so another site can't use a visitor's browser to reach it |
 | Find a draft in the logs | They hold counts and kinds of errors, and never what was sent or who sent it |
 
+## The agent
+
+[The agent](agent.md) is a program you run yourself, with your own Claude account. It reads things other people can
+write, like a course's name or notes you pasted from somewhere. Each row has a test in [`tests`](../tests).
+
+| If something tries to | What happens |
+|---|---|
+| Give the model an order, hidden in your notes or a course's name | The model may follow it, and then the draft comes out wrong. It can't do more, because none of its tools writes a file or changes RPGLMS, and you read the draft before it's written |
+| Say yes for you | Nothing can. No setting says yes, and with nobody at the keyboard the run stops and writes nothing |
+| Hand you text that didn't pass the check | Code holds the draft and sends it to the check, so the model can't check one text and show you another. Any change after a check means it hasn't passed |
+| Run up a bill | Before each call, the agent adds up the most that call could cost. If that would pass the cap, the call isn't made. It also has a limit on calls |
+| Write over a file | It stops before it starts if a file is already there |
+| Read what you asked for | Your request, your notes, your courses' names and the draft go to Anthropic, because Claude writes the draft. Each run also keeps the request and the draft in a folder on your disk, which git ignores. Leave students' names out of both |
+| Find a key in a recording | A recording has what Claude was sent and what it said. It holds no key, and the signatures and message ids are replaced |
+
 ## Aim the attacks at a server of your own
 
 They can also run against a copy you host, at an `https://` address. First write two small programs, one for each of two

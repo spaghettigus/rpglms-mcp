@@ -109,7 +109,13 @@ def test_where_a_draft_goes() -> None:
 
 
 def test_the_links_between_the_pages_work() -> None:
-    for page in ("README.md", "docs/security.md", "docs/setup.md", "study/README.md"):
+    for page in (
+        "README.md",
+        "docs/security.md",
+        "docs/setup.md",
+        "docs/agent.md",
+        "study/README.md",
+    ):
         text = (ROOT / page).read_text()
         for path, anchor in re.findall(r"\]\((?!https?:)([^)#]*)(?:#([^)]*))?\)", text):
             target = (ROOT / page).parent / path if path else ROOT / page
