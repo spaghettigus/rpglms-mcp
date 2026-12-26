@@ -217,6 +217,13 @@ Many teachers can't add a custom server at all. As of December 2026, Gemini does
 account, and OpenAI lists them only for its Business, Enterprise, and Edu plans. Gemini isn't on my list of four either, so
 nobody can connect it yet. I tested its two models from the command line.
 
+## Part of a set from building [RPGLMS](https://rpglms.com)
+
+- [quiz-checkup](https://github.com/spaghettigus/quiz-checkup) — try the checks in your browser
+- [assessment-evals](https://github.com/spaghettigus/assessment-evals) — how the checks work, and how often they're wrong
+- [llm-job-runtime](https://github.com/spaghettigus/llm-job-runtime) — running long AI jobs without losing work or money
+- **rpglms-mcp** — letting AI assistants draft courses, with a validation loop
+
 ## Work on it
 
 `just verify` runs everything CI does, except that CI also builds the image. `just study` prints the study's tables from
